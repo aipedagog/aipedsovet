@@ -1,0 +1,1808 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Нейропедсовет — ИИ-агент для педагогов</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/docx@7.8.2/build/index.js" integrity="sha384-OLBgp1GsljhM2TJ+sbHjaiH9txEUvgdDTAzHv2P24donTt6/529l+9Ua0vFImLlb" crossorigin="anonymous"></script>
+<style>
+:root {
+  --cream: #F8F5F0;
+  --cream-dark: #EDE8DF;
+  --green-50: #EEF2FB;
+  --green-100: #C5D0EE;
+  --green-200: #8AA0D8;
+  --green-400: #4A70BC;
+  --green-600: #2A4F96;
+  --green-800: #1A3272;
+  --green-900: #0D1D48;
+  --gold: #C4933A;
+  --gold-light: #F0D9A8;
+  --gold-pale: #FAF2E3;
+  --ink: #1C2235;
+  --ink-soft: #3D4E6B;
+  --ink-muted: #5B6B8A;
+  --ink-faint: #A0ADCC;
+  --rose: #C4625A;
+  --rose-pale: #FAEAE9;
+  --tg-blue: #29B6F6;
+  --max-color: #7269E8;
+  --white: #FFFFFF;
+  --shadow-sm: 0 1px 4px rgba(13,29,72,0.07);
+  --shadow-md: 0 4px 16px rgba(13,29,72,0.09);
+  --shadow-lg: 0 8px 32px rgba(13,29,72,0.12);
+  --radius: 14px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Mulish', sans-serif;
+  background-color: #F4F3F0;
+  background-image: radial-gradient(circle, rgba(74,112,188,0.1) 1px, transparent 1px);
+  background-size: 24px 24px;
+  min-height: 100vh;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── SIDE DECORATIONS ─── */
+.page-sides {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.side-left {
+  position: absolute;
+  left: max(0px, calc(50vw - 620px));
+  top: 100px;
+  width: 160px;
+  opacity: 1;
+  transform: translateX(-30px);
+}
+
+.side-right {
+  position: absolute;
+  right: max(0px, calc(50vw - 620px));
+  top: 60px;
+  width: 175px;
+  opacity: 1;
+  transform: translateX(30px);
+}
+
+@media (max-width: 1300px) {
+  .page-sides { display: none; }
+}
+
+/* ─── TOP HEADER ─── */
+.top-header {
+  background: var(--green-900);
+  padding: 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+  isolation: isolate;
+}
+
+.top-header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 11px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-brand {
+  flex: 1;
+  min-width: 0;
+}
+
+.header-brand-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.header-brand-sub {
+  font-size: 10px;
+  color: rgba(255,255,255,0.4);
+  font-weight: 500;
+  margin-top: 1px;
+}
+
+.header-channels {
+  display: flex;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.hch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-family: 'Mulish', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.15s;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.hch-tg {
+  background: rgba(41,182,246,0.15);
+  border-color: rgba(41,182,246,0.3);
+  color: #7DD8F8;
+}
+.hch-tg:hover {
+  background: rgba(41,182,246,0.28);
+  border-color: rgba(41,182,246,0.55);
+  color: #b3ecff;
+}
+
+.hch-max {
+  background: rgba(114,105,232,0.15);
+  border-color: rgba(114,105,232,0.3);
+  color: #A89EEE;
+}
+.hch-max:hover {
+  background: rgba(114,105,232,0.28);
+  border-color: rgba(114,105,232,0.55);
+  color: #C8C3F5;
+}
+
+/* ─── HERO ─── */
+.hero {
+  background: #ffffff;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(28,34,53,0.08);
+  box-shadow: 0 2px 12px rgba(13,29,72,0.05);
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -120px;
+  right: -120px;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(74,112,188,0.06) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -80px;
+  left: -80px;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(196,147,58,0.05) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.hero-dots {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(74,112,188,0.05) 1px, transparent 1px);
+  background-size: 26px 26px;
+  pointer-events: none;
+}
+
+.hero-inner {
+  position: relative;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 36px 16px 32px;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(74,112,188,0.07);
+  border: 1px solid rgba(74,112,188,0.18);
+  border-radius: 100px;
+  padding: 4px 13px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  color: var(--green-600);
+  margin-bottom: 14px;
+}
+
+.hero-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--green-400);
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.65); }
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(22px, 5vw, 34px);
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.25;
+  margin-bottom: 10px;
+}
+
+.hero h1 em {
+  font-style: normal;
+  color: var(--green-600);
+}
+
+.hero-desc {
+  font-size: 13px;
+  color: var(--ink-muted);
+  line-height: 1.65;
+  max-width: 520px;
+  margin-bottom: 18px;
+}
+
+.hero-channel-row {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.hero-ch-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 15px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.15s;
+}
+
+.hero-ch-tg {
+  background: rgba(41,182,246,0.08);
+  border: 1px solid rgba(41,182,246,0.25);
+  color: #0A7FAC;
+}
+.hero-ch-tg:hover {
+  background: rgba(41,182,246,0.14);
+  color: #065E80;
+}
+
+.hero-ch-max {
+  background: rgba(114,105,232,0.08);
+  border: 1px solid rgba(114,105,232,0.25);
+  color: #4F47C0;
+}
+.hero-ch-max:hover {
+  background: rgba(114,105,232,0.14);
+  color: #3B35A0;
+}
+
+/* ─── PROGRESS ─── */
+.progress-wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px 16px 0;
+  position: relative;
+  z-index: 1;
+}
+
+.progress-bar {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.prog-step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+
+.prog-step:last-child { flex: none; }
+
+.prog-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--cream-dark);
+  color: var(--ink-faint);
+  flex-shrink: 0;
+  transition: all 0.2s;
+  border: 2px solid transparent;
+}
+
+.prog-step.active .prog-num {
+  background: var(--green-600);
+  color: #fff;
+  border-color: var(--green-400);
+  box-shadow: 0 0 0 3px rgba(74,112,188,0.2);
+}
+
+.prog-step.done .prog-num {
+  background: var(--green-400);
+  color: #fff;
+  border-color: var(--green-400);
+}
+
+.prog-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-faint);
+  transition: color 0.2s;
+}
+
+.prog-step.active .prog-label { color: var(--green-600); }
+.prog-step.done .prog-label { color: var(--green-400); }
+
+.prog-line {
+  height: 2px;
+  flex: 1;
+  background: var(--cream-dark);
+  margin: 0 8px;
+  border-radius: 2px;
+  transition: background 0.2s;
+}
+
+.prog-line.done { background: var(--green-400); }
+
+/* ─── MAIN CONTENT ─── */
+.main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ─── CARD ─── */
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  border: 1px solid rgba(28,34,53,0.1);
+  box-shadow: 0 1px 3px rgba(13,29,72,0.06), 0 4px 16px rgba(13,29,72,0.05);
+  overflow: hidden;
+  margin-bottom: 16px;
+  animation: card-in 0.3s ease;
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.card-head {
+  padding: 16px 18px 12px;
+  border-bottom: 1px solid var(--cream-dark);
+}
+
+.card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+
+.card-subtitle {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.card-body {
+  padding: 18px;
+}
+
+/* ─── SPECIALIST GRID ─── */
+.spec-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.spec-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 10px;
+  border-radius: 11px;
+  border: 2px solid var(--cream-dark);
+  background: var(--cream);
+  cursor: pointer;
+  transition: all 0.15s;
+  text-align: center;
+}
+
+.spec-btn:hover {
+  border-color: var(--green-200);
+  background: var(--green-50);
+}
+
+.spec-btn.selected {
+  border-color: var(--green-400);
+  background: var(--green-50);
+  box-shadow: 0 0 0 3px rgba(74,112,188,0.15);
+}
+
+.spec-icon {
+  font-size: 26px;
+  line-height: 1;
+}
+
+.spec-name {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  line-height: 1.3;
+}
+
+.spec-btn.selected .spec-name { color: var(--green-800); }
+
+/* ─── PURPOSE LIST ─── */
+.purpose-card {
+  display: none;
+  margin-top: 14px;
+}
+
+.purpose-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  margin-bottom: 9px;
+  padding: 0 2px;
+}
+
+.radio-list { display: flex; flex-direction: column; gap: 7px; }
+
+.radio-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 9px;
+  border: 1.5px solid var(--cream-dark);
+  background: var(--cream);
+  cursor: pointer;
+  transition: all 0.13s;
+}
+
+.radio-row:hover { border-color: var(--green-200); background: var(--green-50); }
+
+.radio-row.selected {
+  border-color: var(--green-400);
+  background: var(--green-50);
+  box-shadow: 0 0 0 2px rgba(74,112,188,0.12);
+}
+
+.radio-row input[type="radio"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--green-600);
+  flex-shrink: 0;
+}
+
+.radio-row label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  cursor: pointer;
+  line-height: 1.4;
+}
+
+.radio-row.selected label { color: var(--green-800); font-weight: 600; }
+
+/* ─── RADIO OTHER ─── */
+.radio-other-btn {
+  margin-top: 5px;
+  padding: 6px 12px;
+  border-radius: 7px;
+  border: 1.5px dashed var(--ink-faint);
+  background: transparent;
+  font-family: 'Mulish', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: all 0.13s;
+  align-self: flex-start;
+}
+
+.radio-other-btn:hover { border-color: var(--green-400); color: var(--green-600); }
+.radio-other-btn.active { border-color: var(--green-400); color: var(--green-600); background: var(--green-50); }
+
+.other-input-wrap { display: none; margin-top: 7px; }
+.other-input-wrap.show { display: block; }
+
+/* ─── FORM ─── */
+.form-body { display: flex; flex-direction: column; gap: 14px; }
+
+.section-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+  color: var(--ink-faint);
+  padding: 8px 0 2px;
+  border-bottom: 1px solid var(--cream-dark);
+  margin-bottom: -2px;
+}
+
+.form-group { display: flex; flex-direction: column; gap: 5px; }
+
+.form-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.form-input, .form-textarea {
+  padding: 10px 13px;
+  border-radius: 9px;
+  border: 1.5px solid var(--cream-dark);
+  background: var(--cream);
+  font-family: 'Mulish', sans-serif;
+  font-size: 13px;
+  color: var(--ink);
+  transition: all 0.13s;
+  width: 100%;
+}
+
+.form-input:focus, .form-textarea:focus {
+  outline: none;
+  border-color: var(--green-400);
+  background: var(--white);
+  box-shadow: 0 0 0 3px rgba(74,112,188,0.12);
+}
+
+.form-textarea { resize: vertical; min-height: 80px; line-height: 1.55; }
+
+/* ─── BUTTONS ─── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 24px;
+  border-radius: 11px;
+  border: none;
+  background: linear-gradient(135deg, var(--green-600), var(--green-800));
+  color: #fff;
+  font-family: 'Mulish', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s;
+  box-shadow: 0 4px 14px rgba(26,50,114,0.3);
+  width: 100%;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, var(--green-400), var(--green-600));
+  box-shadow: 0 6px 20px rgba(26,50,114,0.38);
+  transform: translateY(-1px);
+}
+
+.btn-primary:disabled {
+  background: var(--cream-dark);
+  color: var(--ink-faint);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 18px;
+  border-radius: 9px;
+  border: 1.5px solid var(--cream-dark);
+  background: var(--white);
+  font-family: 'Mulish', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: all 0.13s;
+}
+
+.btn-secondary:hover {
+  border-color: var(--green-200);
+  background: var(--green-50);
+  color: var(--green-800);
+}
+
+.btn-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 6px;
+}
+
+/* ─── STEP NAV ─── */
+.step-nav {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 16px 18px;
+  border-top: 1px solid var(--cream-dark);
+  background: var(--cream);
+}
+
+/* ─── LOADING ─── */
+.loading-area {
+  text-align: center;
+  padding: 52px 24px;
+}
+
+.loading-ring {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 3px solid var(--green-100);
+  border-top-color: var(--green-400);
+  animation: spin 0.85s linear infinite;
+  margin: 0 auto 20px;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.loading-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.loading-sub {
+  font-size: 13px;
+  color: var(--ink-muted);
+  line-height: 1.6;
+}
+
+/* ─── RESULT ─── */
+.result-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  border: 1px solid rgba(28,34,53,0.1);
+  box-shadow: 0 1px 3px rgba(13,29,72,0.06), 0 4px 16px rgba(13,29,72,0.05);
+  overflow: hidden;
+  animation: card-in 0.35s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.result-head {
+  padding: 14px 18px;
+  background: linear-gradient(135deg, var(--green-800), var(--green-600));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.result-head-info {}
+
+.result-head h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+  color: #fff;
+}
+
+.result-head p {
+  font-size: 11px;
+  color: rgba(255,255,255,0.55);
+  margin-top: 1px;
+}
+
+.btn-copy {
+  flex-shrink: 0;
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.22);
+  background: rgba(255,255,255,0.1);
+  font-family: 'Mulish', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.13s;
+  white-space: nowrap;
+}
+.btn-copy:hover { background: rgba(255,255,255,0.2); }
+.btn-copy.done { background: rgba(255,255,255,0.25); }
+
+.result-tags {
+  padding: 10px 18px;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  background: var(--cream);
+  border-bottom: 1px solid var(--cream-dark);
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.tag-green { background: var(--green-50); color: var(--green-800); border: 1px solid var(--green-100); }
+.tag-gold { background: var(--gold-pale); color: #7A5920; border: 1px solid var(--gold-light); }
+.tag-gray { background: var(--cream); color: var(--ink-soft); border: 1px solid var(--cream-dark); }
+
+.result-text {
+  padding: 24px 20px;
+  font-size: 14px;
+  line-height: 1.9;
+  color: var(--ink-soft);
+  white-space: pre-wrap;
+  font-family: 'Mulish', sans-serif;
+}
+
+.result-foot {
+  padding: 12px 18px;
+  border-top: 1px solid var(--cream-dark);
+  background: var(--cream);
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+/* ─── ERROR ─── */
+.error-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  border: 1.5px solid #F5C5C0;
+  padding: 20px 18px;
+  animation: card-in 0.3s ease;
+}
+
+.error-title {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--rose);
+  margin-bottom: 8px;
+}
+
+.error-msg {
+  font-size: 13px;
+  color: #6B1A15;
+  line-height: 1.65;
+  margin-bottom: 14px;
+}
+
+/* ─── FOOTER ─── */
+.site-footer {
+  background: var(--green-900);
+  margin-top: 48px;
+  padding: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.footer-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.footer-author {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 24px 18px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+
+.footer-photo {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
+  border: 2.5px solid var(--green-400);
+  flex-shrink: 0;
+}
+
+.footer-author-info { flex: 1; }
+
+.footer-author-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.footer-author-role {
+  font-size: 11px;
+  color: var(--green-200);
+  margin-top: 3px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.footer-personal-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 8px;
+  padding: 5px 11px;
+  border-radius: 7px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.06);
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.6);
+  text-decoration: none;
+  transition: all 0.13s;
+}
+
+.footer-personal-link:hover {
+  background: rgba(41,182,246,0.15);
+  border-color: rgba(41,182,246,0.35);
+  color: #7DD8F8;
+}
+
+.footer-channels-section {
+  padding: 20px 18px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+
+.footer-channels-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+  margin-bottom: 12px;
+}
+
+.footer-channels-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.footer-ch-btn {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 18px;
+  border-radius: 11px;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.05);
+  text-decoration: none;
+  transition: all 0.15s;
+  flex: 1;
+  min-width: 180px;
+}
+
+.footer-ch-btn:hover { border-color: rgba(255,255,255,0.22); background: rgba(255,255,255,0.1); }
+
+.footer-ch-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.footer-ch-tg .footer-ch-icon { background: rgba(41,182,246,0.18); }
+.footer-ch-max .footer-ch-icon { background: rgba(114,105,232,0.18); }
+
+.footer-ch-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.2;
+}
+
+.footer-ch-sub {
+  font-size: 10px;
+  color: rgba(255,255,255,0.4);
+  margin-top: 1px;
+}
+
+.footer-bottom {
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.footer-copy {
+  font-size: 11px;
+  color: rgba(255,255,255,0.25);
+}
+
+.footer-brand-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.35);
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 480px) {
+  .hero-inner { padding: 26px 14px 24px; }
+  .card-body { padding: 14px; }
+  .card-head { padding: 14px; }
+  .spec-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-ch-btn { min-width: 100%; }
+  .hch-btn { padding: 6px 9px; font-size: 10px; }
+  .header-brand-name { font-size: 13px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ─── SIDE DECORATIONS ─── -->
+<div class="page-sides" aria-hidden="true">
+  <div class="side-left">
+    <svg width="160" height="520" viewBox="0 0 160 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="140" cy="110" r="95" stroke="rgba(74,112,188,0.13)" stroke-width="1.5" stroke-dasharray="6 5"/>
+      <circle cx="25" cy="270" r="48" stroke="rgba(74,112,188,0.1)" stroke-width="1.5"/>
+      <circle cx="115" cy="400" r="22" stroke="rgba(196,147,58,0.16)" stroke-width="1.5" stroke-dasharray="4 5"/>
+      <circle cx="18" cy="48" r="4.5" fill="rgba(74,112,188,0.22)"/>
+      <circle cx="70" cy="180" r="3" fill="rgba(74,112,188,0.16)"/>
+      <circle cx="140" cy="320" r="5" fill="rgba(74,112,188,0.12)"/>
+      <circle cx="48" cy="450" r="3.5" fill="rgba(196,147,58,0.2)"/>
+      <circle cx="90" cy="490" r="2.5" fill="rgba(74,112,188,0.1)"/>
+      <circle cx="10" cy="380" r="2" fill="rgba(74,112,188,0.14)"/>
+      <line x1="0" y1="200" x2="110" y2="248" stroke="rgba(74,112,188,0.07)" stroke-width="1.5" stroke-dasharray="4 7"/>
+    </svg>
+  </div>
+  <div class="side-right">
+    <svg width="175" height="520" viewBox="0 0 175 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="30" cy="130" r="105" stroke="rgba(74,112,188,0.11)" stroke-width="1.5" stroke-dasharray="5 7"/>
+      <circle cx="155" cy="310" r="58" stroke="rgba(74,112,188,0.09)" stroke-width="1.5"/>
+      <circle cx="25" cy="440" r="26" stroke="rgba(196,147,58,0.13)" stroke-width="1.5" stroke-dasharray="3 5"/>
+      <circle cx="162" cy="55" r="4.5" fill="rgba(74,112,188,0.2)"/>
+      <circle cx="85" cy="215" r="3" fill="rgba(74,112,188,0.15)"/>
+      <circle cx="18" cy="355" r="5" fill="rgba(74,112,188,0.11)"/>
+      <circle cx="135" cy="475" r="3.5" fill="rgba(196,147,58,0.18)"/>
+      <circle cx="60" cy="500" r="2.5" fill="rgba(74,112,188,0.1)"/>
+      <circle cx="170" cy="410" r="2" fill="rgba(74,112,188,0.13)"/>
+      <line x1="175" y1="170" x2="55" y2="230" stroke="rgba(74,112,188,0.07)" stroke-width="1.5" stroke-dasharray="4 7"/>
+    </svg>
+  </div>
+</div>
+
+<!-- ─── TOP HEADER ─── -->
+<header class="top-header">
+  <div class="top-header-inner">
+    <div class="header-brand">
+      <div class="header-brand-name">Нейропедсовет</div>
+      <div class="header-brand-sub">ИИ-помощник педагога</div>
+    </div>
+    <div class="header-channels">
+      <a href="https://t.me/alpedsovet" target="_blank" rel="noopener" class="hch-btn hch-tg">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-2.04 9.617c-.15.672-.54.837-1.096.52l-3.03-2.233-1.462 1.408c-.162.162-.297.297-.606.297l.213-3.075 5.607-5.065c.243-.216-.053-.336-.377-.12L6.64 14.69l-2.97-.924c-.645-.204-.66-.645.135-.956l11.598-4.473c.537-.195 1.007.12.16.91z"/></svg>
+        Telegram
+      </a>
+      <a href="https://max.ru/id666200466073_biz" target="_blank" rel="noopener" class="hch-btn hch-max">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.5 14.5h-2v-5l-2.5 3-2.5-3v5h-2V8h2l2.5 3.5L14.5 8h2v8.5z"/></svg>
+        MAX
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- ─── HERO ─── -->
+<section class="hero">
+  <div class="hero-dots"></div>
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <span class="hero-dot"></span>
+      ИИ-агент педагога · 5 минут
+    </div>
+    <h1>ИИ-агент для написания<br>педагогических <em>характеристик</em></h1>
+    <p class="hero-desc">Вы описываете ребёнка — мы составляем готовый документ педагогическим языком. Для классных руководителей, логопедов, психологов, дефектологов и социальных педагогов.</p>
+    <div class="hero-channel-row">
+      <a href="https://t.me/alpedsovet" target="_blank" rel="noopener" class="hero-ch-link hero-ch-tg">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-2.04 9.617c-.15.672-.54.837-1.096.52l-3.03-2.233-1.462 1.408c-.162.162-.297.297-.606.297l.213-3.075 5.607-5.065c.243-.216-.053-.336-.377-.12L6.64 14.69l-2.97-.924c-.645-.204-.66-.645.135-.956l11.598-4.473c.537-.195 1.007.12.16.91z"/></svg>
+        Канал в Telegram
+      </a>
+      <a href="https://max.ru/id666200466073_biz" target="_blank" rel="noopener" class="hero-ch-link hero-ch-max">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.5 14.5h-2v-5l-2.5 3-2.5-3v5h-2V8h2l2.5 3.5L14.5 8h2v8.5z"/></svg>
+        Канал в MAX
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PROGRESS ─── -->
+<div class="progress-wrap">
+  <div class="progress-bar">
+    <div class="prog-step active" id="prog-1">
+      <div class="prog-num">1</div>
+      <span class="prog-label">Специалист</span>
+    </div>
+    <div class="prog-line" id="prog-line-1"></div>
+    <div class="prog-step" id="prog-2">
+      <div class="prog-num">2</div>
+      <span class="prog-label">Данные</span>
+    </div>
+    <div class="prog-line" id="prog-line-2"></div>
+    <div class="prog-step" id="prog-3">
+      <div class="prog-num">3</div>
+      <span class="prog-label">Результат</span>
+    </div>
+  </div>
+</div>
+
+<!-- ─── MAIN ─── -->
+<main class="main">
+
+  <!-- ─ STEP 1 ─ -->
+  <div id="step-1">
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">Кто составляет характеристику?</div>
+        <div class="card-subtitle">Выберите специалиста — форма настроится автоматически</div>
+      </div>
+      <div class="card-body">
+        <div class="spec-grid">
+          <button class="spec-btn" id="s-teacher" onclick="selectSpec('teacher')">
+            <span class="spec-icon">📋</span>
+            <span class="spec-name">Классный руководитель</span>
+          </button>
+          <button class="spec-btn" id="s-logoped" onclick="selectSpec('logoped')">
+            <span class="spec-icon">🗣️</span>
+            <span class="spec-name">Логопед</span>
+          </button>
+          <button class="spec-btn" id="s-psycholog" onclick="selectSpec('psycholog')">
+            <span class="spec-icon">🧠</span>
+            <span class="spec-name">Психолог</span>
+          </button>
+          <button class="spec-btn" id="s-defektolog" onclick="selectSpec('defektolog')">
+            <span class="spec-icon">📚</span>
+            <span class="spec-name">Дефектолог</span>
+          </button>
+          <button class="spec-btn" id="s-socsped" onclick="selectSpec('socsped')">
+            <span class="spec-icon">🤝</span>
+            <span class="spec-name">Социальный педагог</span>
+          </button>
+        </div>
+
+        <div class="purpose-card" id="purpose-card">
+          <div class="purpose-label">Назначение характеристики</div>
+          <div class="radio-list" id="purpose-list"></div>
+        </div>
+      </div>
+      <div class="step-nav">
+        <button class="btn-primary" id="btn-next1" disabled onclick="goStep2()">Продолжить →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─ STEP 2 ─ -->
+  <div id="step-2" style="display:none">
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title" id="form-heading">Данные об ученике</div>
+        <div class="card-subtitle">Заполните доступные поля — пустые пропускаются</div>
+      </div>
+      <div class="card-body">
+        <div class="form-body" id="form-body"></div>
+      </div>
+      <div class="step-nav">
+        <button class="btn-secondary" onclick="goStep1()">← Назад</button>
+        <button class="btn-primary" onclick="generate()" style="flex:1">Составить характеристику ✦</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─ STEP 3 ─ -->
+  <div id="step-3" style="display:none">
+
+    <div id="loading-area" class="card" style="display:none">
+      <div class="loading-area">
+        <div class="loading-ring"></div>
+        <div class="loading-title">Составляю характеристику…</div>
+        <div class="loading-sub">ИИ переводит ваши данные<br>в официальный педагогический текст</div>
+      </div>
+    </div>
+
+    <div id="result-area" class="result-card" style="display:none">
+      <div class="result-head">
+        <div class="result-head-info">
+          <h2>Характеристика готова</h2>
+          <p>Скопируйте или скачайте в Word</p>
+        </div>
+        <button class="btn-copy" id="copy-btn" onclick="copyText()">Скопировать</button>
+      </div>
+      <div class="result-tags" id="result-tags"></div>
+      <div class="result-text" id="result-text"></div>
+      <div class="result-foot">
+        <button class="btn-secondary" id="word-btn" onclick="downloadWord()"
+          style="background:#EBF3FF;border-color:#B8D0F5;color:#1A4A8A;">
+          📄 Скачать Word
+        </button>
+        <button class="btn-secondary" onclick="editRegen()">✏️ Изменить данные</button>
+        <button class="btn-secondary" onclick="generate()">↻ Сгенерировать заново</button>
+        <button class="btn-secondary" onclick="restart()">+ Новая характеристика</button>
+      </div>
+    </div>
+
+    <div id="error-area" class="error-card" style="display:none">
+      <div class="error-title">Что-то пошло не так</div>
+      <div class="error-msg" id="error-msg"></div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="generate()">Попробовать ещё раз</button>
+        <button class="btn-secondary" onclick="editRegen()">← Вернуться к данным</button>
+      </div>
+    </div>
+
+  </div>
+
+</main>
+
+<!-- ─── FOOTER ─── -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-author">
+      <img class="footer-photo" src="/author.jpg" alt="Быковская Алёна">
+      <div class="footer-author-info">
+        <div class="footer-author-name">Быковская Алёна</div>
+        <div class="footer-author-role">Маркетолог · Педагог · Тьютор по работе с детьми ОВЗ</div>
+        <a href="https://t.me/Zosay" target="_blank" rel="noopener" class="footer-personal-link">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-2.04 9.617c-.15.672-.54.837-1.096.52l-3.03-2.233-1.462 1.408c-.162.162-.297.297-.606.297l.213-3.075 5.607-5.065c.243-.216-.053-.336-.377-.12L6.64 14.69l-2.97-.924c-.645-.204-.66-.645.135-.956l11.598-4.473c.537-.195 1.007.12.16.91z"/></svg>
+          Написать лично
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-channels-section">
+      <div class="footer-channels-title">Подписывайтесь на каналы</div>
+      <div class="footer-channels-row">
+        <a href="https://t.me/alpedsovet" target="_blank" rel="noopener" class="footer-ch-btn footer-ch-tg">
+          <div class="footer-ch-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#29B6F6"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-2.04 9.617c-.15.672-.54.837-1.096.52l-3.03-2.233-1.462 1.408c-.162.162-.297.297-.606.297l.213-3.075 5.607-5.065c.243-.216-.053-.336-.377-.12L6.64 14.69l-2.97-.924c-.645-.204-.66-.645.135-.956l11.598-4.473c.537-.195 1.007.12.16.91z"/></svg>
+          </div>
+          <div>
+            <div class="footer-ch-label">Нейропедсовет в Telegram</div>
+            <div class="footer-ch-sub">@alpedsovet · педагогика и ИИ</div>
+          </div>
+        </a>
+        <a href="https://max.ru/id666200466073_biz" target="_blank" rel="noopener" class="footer-ch-btn footer-ch-max">
+          <div class="footer-ch-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#7269E8"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.5 14.5h-2v-5l-2.5 3-2.5-3v5h-2V8h2l2.5 3.5L14.5 8h2v8.5z"/></svg>
+          </div>
+          <div>
+            <div class="footer-ch-label">Нейропедсовет в MAX</div>
+            <div class="footer-ch-sub">max.ru · образование и технологии</div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2025 Нейропедсовет · Все права защищены</span>
+      <span class="footer-brand-name">Нейропедсовет</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ─── State ────────────────────────────────────────
+const state = { spec: null, purpose: null, formData: {} };
+
+// ─── Data ─────────────────────────────────────────
+const PURPOSES = {
+  teacher: [
+    { id: 'school',   label: 'Внутри школы (перевод, комиссия, портфолио)' },
+    { id: 'pmpk',     label: 'На ПМПК / психолого-медико-педагогическую комиссию' },
+    { id: 'external', label: 'В стороннюю организацию (лагерь, секция, опека)' }
+  ],
+  logoped: [
+    { id: 'school',  label: 'Внутри школы / для педагогов' },
+    { id: 'pmpk',    label: 'На ПМПК / комиссию (с ОВЗ)' },
+    { id: 'medical', label: 'В медицинское учреждение' }
+  ],
+  psycholog: [
+    { id: 'school',   label: 'Внутри школы / классному руководителю' },
+    { id: 'pmpk',     label: 'На ПМПК / комиссию (с ОВЗ)' },
+    { id: 'external', label: 'В стороннюю организацию (опека, суд, медицина)' }
+  ],
+  defektolog: [
+    { id: 'school',  label: 'Для педагогов / внутри школы' },
+    { id: 'pmpk',    label: 'На ПМПК / для определения программы обучения' },
+    { id: 'medical', label: 'В медицинское учреждение / реабилитацию' }
+  ],
+  socsped: [
+    { id: 'school',  label: 'Внутри школы / для педагогов' },
+    { id: 'pmpk',    label: 'На ПМПК / комиссию' },
+    { id: 'opeka',   label: 'В органы опеки и попечительства' },
+    { id: 'kdnzp',   label: 'В КДН и ЗП / комиссию по делам несовершеннолетних' },
+    { id: 'court',   label: 'В суд / правоохранительные органы' }
+  ]
+};
+
+const SPEC_LABELS = {
+  teacher: 'Классный руководитель',
+  logoped: 'Логопед',
+  psycholog: 'Психолог',
+  defektolog: 'Дефектолог',
+  socsped: 'Социальный педагог'
+};
+
+const PURPOSE_LABELS = {
+  school: 'Внутри школы', pmpk: 'На ПМПК',
+  external: 'Стороннее учреждение', medical: 'Медучреждение',
+  opeka: 'Органы опеки', kdnzp: 'КДН и ЗП', court: 'Суд'
+};
+
+// ─── Step 1 ───────────────────────────────────────
+function selectSpec(type) {
+  state.spec = type;
+  state.purpose = null;
+  document.querySelectorAll('.spec-btn').forEach(b => b.classList.remove('selected'));
+  document.getElementById('s-' + type).classList.add('selected');
+
+  const list = document.getElementById('purpose-list');
+  list.innerHTML = PURPOSES[type].map(p => `
+    <div class="radio-row" id="p-${p.id}" onclick="selectPurpose('${p.id}', this)">
+      <input type="radio" name="purpose" id="pr-${p.id}" value="${p.id}">
+      <label for="pr-${p.id}">${p.label}</label>
+    </div>`).join('');
+  document.getElementById('purpose-card').style.display = 'block';
+  document.getElementById('btn-next1').disabled = true;
+}
+
+function selectPurpose(id, el) {
+  state.purpose = id;
+  document.querySelectorAll('.radio-row').forEach(r => r.classList.remove('selected'));
+  el.classList.add('selected');
+  el.querySelector('input').checked = true;
+  document.getElementById('btn-next1').disabled = false;
+}
+
+// ─── Navigation ───────────────────────────────────
+function goStep1() {
+  show('step-1'); hide('step-2'); hide('step-3'); prog(1);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function goStep2() {
+  hide('step-1'); show('step-2'); hide('step-3');
+  buildForm();
+  prog(2);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function prog(n) {
+  for (let i = 1; i <= 3; i++) {
+    const el = document.getElementById('prog-' + i);
+    const line = document.getElementById('prog-line-' + i);
+    el.classList.remove('active', 'done');
+    if (i < n) { el.classList.add('done'); if (line) line.classList.add('done'); }
+    else if (i === n) el.classList.add('active');
+    else if (line) line.classList.remove('done');
+  }
+}
+
+function show(id) { document.getElementById(id).style.display = 'block'; }
+function hide(id) { document.getElementById(id).style.display = 'none'; }
+
+// ─── Schema ───────────────────────────────────────
+function getSchema() {
+  const sp = state.spec;
+  const isPmpk = state.purpose === 'pmpk';
+
+  const base = [
+    { section: 'Общие сведения' },
+    { id: 'name',       label: 'ФИО ученика',          type: 'text',     placeholder: 'Иванов Иван Иванович', required: true },
+    { id: 'birth_date', label: 'Дата рождения',         type: 'text',     placeholder: '15.03.2015' },
+    { id: 'class',      label: 'Класс / год обучения',  type: 'text',     placeholder: '3Б', required: true },
+    { id: 'school',     label: 'Школа',                 type: 'text',     placeholder: 'МБОУ СОШ №...' },
+    { id: 'period',     label: 'Период наблюдения',     type: 'text',     placeholder: 'с сентября 2023 по май 2025' }
+  ];
+
+  let spec = [];
+
+  if (sp === 'teacher') {
+    spec = [
+      { section: 'Семья и условия' },
+      { id: 'family',      label: 'Состав семьи',          type: 'text',   placeholder: 'Полная семья, двое детей' },
+      { id: 'conditions',  label: 'Условия воспитания',    type: 'radio',  options: ['Благополучные', 'Удовлетворительные', 'Неблагополучные'] },
+      { section: 'Учёба и поведение' },
+      { id: 'performance', label: 'Успеваемость',          type: 'radio',  options: ['Отличник / хорошист', 'Успевает удовлетворительно', 'Имеет трудности в обучении', 'Не успевает по большинству предметов'] },
+      { id: 'performance_details', label: 'Комментарий по успеваемости', type: 'textarea', placeholder: 'По каким предметам сильнее / слабее...' },
+      { id: 'attendance',  label: 'Посещаемость',          type: 'radio',  options: ['Регулярная, без пропусков', 'Пропуски по болезни', 'Частые пропуски без уважительных причин'] },
+      { id: 'behavior',    label: 'Поведение на уроках',   type: 'radio',  options: ['Дисциплинированный, внимательный', 'В целом соблюдает правила', 'Отвлекается, мешает', 'Систематически нарушает дисциплину'] },
+      { id: 'activity',    label: 'Активность',            type: 'radio',  options: ['Активный, инициативный', 'Умеренно активный', 'Пассивный, замкнутый'] },
+      { section: 'Общение' },
+      { id: 'relations',   label: 'Отношения с одноклассниками', type: 'radio', options: ['Хорошие, дружелюбный', 'Общается избирательно', 'Конфликтный', 'Изолирован от коллектива'] },
+      { id: 'relations_detail', label: 'Уточнение по общению', type: 'textarea', placeholder: 'Лидерские качества, конфликты...' },
+      { id: 'adults',      label: 'Отношения с педагогами', type: 'radio', options: ['Уважительное, корректное', 'Нейтральное', 'Негативизм, грубость'] },
+      { section: 'Внеурочное' },
+      { id: 'extracurricular', label: 'Участие в жизни класса и школы', type: 'textarea', placeholder: 'Кружки, секции, олимпиады, мероприятия...' },
+      { section: 'Дополнительно' },
+      { id: 'health',      label: 'Состояние здоровья',   type: 'text',     placeholder: 'Основные ограничения / группа здоровья' },
+      { id: 'special_notes', label: 'Дополнительные сведения', type: 'textarea', placeholder: 'Особые обстоятельства, рекомендации, динамика...' }
+    ];
+    if (isPmpk) spec.push(
+      { section: 'Для ПМПК' },
+      { id: 'pmpk_reason',   label: 'Причина направления на ПМПК', type: 'textarea', placeholder: 'Трудности в освоении программы...', required: true },
+      { id: 'pmpk_measures', label: 'Какая помощь уже оказывалась', type: 'textarea', placeholder: 'Занятия со специалистами, индивидуальный подход...' }
+    );
+  }
+
+  if (sp === 'logoped') {
+    spec = [
+      { section: 'Анамнез' },
+      { id: 'referral_reason', label: 'Причина обращения', type: 'textarea', placeholder: 'Кто направил, на что жалуются', required: true },
+      { id: 'start_date',  label: 'Начало занятий',  type: 'text', placeholder: 'Сентябрь 2023' },
+      { id: 'frequency',   label: 'Частота занятий', type: 'text', placeholder: '2 раза в неделю, индивидуально' },
+      { section: 'Речевое развитие' },
+      { id: 'speech_level', label: 'Общий уровень речевого развития', type: 'radio', options: ['Соответствует возрасту', 'Незначительное отставание', 'Выраженное речевое недоразвитие', 'Тяжёлые нарушения речи'] },
+      { id: 'diagnosis',   label: 'Заключение / диагноз', type: 'text', placeholder: 'ОНР III уровня, ФФН, заикание...' },
+      { id: 'phonetics',   label: 'Звукопроизношение', type: 'textarea', placeholder: 'Какие звуки нарушены, характер нарушений' },
+      { id: 'phonemic',    label: 'Фонематические процессы', type: 'radio', options: ['В норме', 'Недостаточно сформированы', 'Грубо нарушены'] },
+      { id: 'vocabulary',  label: 'Словарный запас',  type: 'radio', options: ['Соответствует возрасту', 'Ограничен', 'Значительно снижен'] },
+      { id: 'grammar',     label: 'Грамматический строй', type: 'radio', options: ['Сформирован', 'Имеются аграмматизмы', 'Выраженные нарушения'] },
+      { id: 'connected_speech', label: 'Связная речь', type: 'radio', options: ['Достаточно развита', 'Затруднена', 'Не развита'] },
+      { id: 'reading_writing', label: 'Чтение и письмо', type: 'textarea', placeholder: 'Дислексия, дисграфия, ошибки — или соответствует норме' },
+      { section: 'Динамика' },
+      { id: 'dynamics',    label: 'Динамика', type: 'radio', options: ['Положительная, есть прогресс', 'Незначительная', 'Динамика отсутствует'] },
+      { id: 'dynamics_detail', label: 'Описание динамики', type: 'textarea', placeholder: 'Что удалось скорректировать, что остаётся...' },
+      { id: 'motivation',  label: 'Мотивация', type: 'radio', options: ['Высокая, работает с интересом', 'Средняя', 'Низкая, есть сопротивление'] },
+      { id: 'recommendations', label: 'Рекомендации', type: 'textarea', placeholder: 'Продолжить занятия, консультация невролога...' }
+    ];
+    if (isPmpk) spec.push(
+      { section: 'Для ПМПК' },
+      { id: 'pmpk_program',    label: 'Нозология / программа', type: 'text', placeholder: 'ЗПР 7.2, ТНР 5.1...' },
+      { id: 'pmpk_conclusion', label: 'Заключение для ПМПК', type: 'textarea', placeholder: 'Программа, условия, форма обучения', required: true }
+    );
+  }
+
+  if (sp === 'psycholog') {
+    spec = [
+      { section: 'Причина обследования' },
+      { id: 'referral_reason', label: 'Кто направил и с какой целью', type: 'textarea', placeholder: 'По запросу классного руководителя, родителей...', required: true },
+      { section: 'Познавательная сфера' },
+      { id: 'attention', label: 'Внимание', type: 'radio', options: ['Достаточное, устойчивое', 'Неустойчивое, истощаемое', 'Значительно снижено'] },
+      { id: 'memory',    label: 'Память',   type: 'radio', options: ['В норме', 'Сниженный объём', 'Выраженные нарушения'] },
+      { id: 'thinking',  label: 'Мышление', type: 'radio', options: ['Соответствует возрасту', 'Снижен темп', 'Конкретное, трудности обобщения', 'Значительное отставание'] },
+      { id: 'cognitive_detail', label: 'Уточнение по познавательной сфере', type: 'textarea', placeholder: 'Что выявлено при диагностике...' },
+      { section: 'Эмоционально-волевая сфера' },
+      { id: 'emotional_state', label: 'Эмоциональное состояние', type: 'radio', options: ['Стабильное, адекватное', 'Тревожное', 'Депрессивное / подавленное', 'Нестабильное, перепады настроения', 'Агрессивное'] },
+      { id: 'selfcontrol',     label: 'Саморегуляция', type: 'radio', options: ['Достаточная', 'Снижена', 'Импульсивность, трудности контроля'] },
+      { id: 'anxiety',         label: 'Тревожность',   type: 'radio', options: ['В норме', 'Повышенная', 'Высокий уровень'] },
+      { id: 'self_esteem',     label: 'Самооценка',    type: 'radio', options: ['Адекватная', 'Завышенная', 'Заниженная', 'Нестабильная'] },
+      { id: 'emotional_detail', label: 'Уточнение по эмоциональной сфере', type: 'textarea', placeholder: 'Страхи, особенности реагирования...' },
+      { section: 'Поведение и общение' },
+      { id: 'behavior', label: 'Поведение в школе', type: 'radio', options: ['Адекватное', 'Возбудимость, расторможенность', 'Замкнутость, избегание', 'Агрессия / аутоагрессия', 'Оппозиционное'] },
+      { id: 'peers',    label: 'Со сверстниками',   type: 'radio', options: ['Позитивные, есть друзья', 'Избирательные', 'Трудности в общении', 'Конфликты, изоляция'] },
+      { id: 'adults',   label: 'Со взрослыми',      type: 'radio', options: ['Уважительные, конструктивные', 'Формальные', 'Негативизм, протест'] },
+      { section: 'Выводы' },
+      { id: 'diagnosis_psych', label: 'Психологическое заключение', type: 'textarea', placeholder: 'Краткий вывод по результатам обследования' },
+      { id: 'recommendations', label: 'Рекомендации', type: 'textarea', placeholder: 'Педагогам, родителям, самому ребёнку' }
+    ];
+    if (isPmpk) spec.push(
+      { section: 'Для ПМПК' },
+      { id: 'pmpk_program',    label: 'Нозология / программа',  type: 'text', placeholder: 'РАС, СДВГ, ЗПР...' },
+      { id: 'pmpk_conclusion', label: 'Заключение для ПМПК',    type: 'textarea', placeholder: 'Программа, условия, форма обучения', required: true }
+    );
+  }
+
+  if (sp === 'defektolog') {
+    spec = [
+      { section: 'Причина обследования' },
+      { id: 'referral_reason', label: 'Кто направил и с какой целью', type: 'textarea', placeholder: 'По направлению ПМПК, по запросу родителей...', required: true },
+      { id: 'diagnosis', label: 'Нозология / диагноз',  type: 'text', placeholder: 'ЗПР, умственная отсталость, РАС, ТНР...' },
+      { id: 'program',   label: 'Программа обучения',   type: 'text', placeholder: '7.1, 7.2, 8.1, АООП...' },
+      { id: 'start_date', label: 'Начало занятий',      type: 'text', placeholder: 'Сентябрь 2023' },
+      { section: 'Познавательное развитие' },
+      { id: 'perception', label: 'Восприятие', type: 'radio', options: ['Соответствует возрасту', 'Незначительные затруднения', 'Выраженные нарушения'] },
+      { id: 'attention',  label: 'Внимание',   type: 'radio', options: ['Достаточное', 'Неустойчивое, истощаемое', 'Значительно снижено'] },
+      { id: 'memory',     label: 'Память',     type: 'radio', options: ['В норме', 'Снижена', 'Значительно нарушена'] },
+      { id: 'thinking',   label: 'Мышление',   type: 'radio', options: ['Соответствует возрасту', 'Наглядно-образное, трудности абстракции', 'Конкретное, ограниченные обобщения', 'Значительное отставание'] },
+      { id: 'cognitive_detail', label: 'Уточнение', type: 'textarea', placeholder: 'Что выявлено при диагностике...' },
+      { section: 'Учебные навыки' },
+      { id: 'reading', label: 'Чтение', type: 'radio', options: ['Соответствует программе', 'Трудности техники чтения', 'Чтение не сформировано / слоговое'] },
+      { id: 'writing',  label: 'Письмо', type: 'radio', options: ['Соответствует программе', 'Дисграфия, ошибки', 'Письмо не сформировано'] },
+      { id: 'math',     label: 'Счёт',   type: 'radio', options: ['Соответствует программе', 'Трудности счётных операций', 'Счёт не сформирован'] },
+      { section: 'Динамика' },
+      { id: 'dynamics', label: 'Динамика', type: 'radio', options: ['Положительная', 'Незначительная', 'Отсутствует или отрицательная'] },
+      { id: 'dynamics_detail', label: 'Описание динамики', type: 'textarea', placeholder: 'Что удалось сформировать, над чем работаем...' },
+      { id: 'motivation', label: 'Мотивация и контактность', type: 'radio', options: ['Высокая', 'Средняя', 'Низкая, сопротивление'] },
+      { id: 'recommendations', label: 'Рекомендации', type: 'textarea', placeholder: 'Продолжить занятия, форма работы...' }
+    ];
+    if (isPmpk) spec.push(
+      { section: 'Для ПМПК' },
+      { id: 'pmpk_conclusion', label: 'Заключение дефектолога для ПМПК', type: 'textarea', placeholder: 'Программа, условия, форма обучения', required: true }
+    );
+  }
+
+  if (sp === 'socsped') {
+    spec = [
+      { section: 'Состав и тип семьи' },
+      { id: 'family_type', label: 'Тип семьи', type: 'radio', options: ['Полная семья', 'Неполная (мать)', 'Неполная (отец)', 'Опекунская / приёмная', 'Многодетная семья', 'Семья в разводе', 'Ребёнок-сирота'] },
+      { id: 'family_members', label: 'Состав семьи', type: 'text', placeholder: 'Мать, отец, двое детей; бабушка проживает отдельно...' },
+      { id: 'parent_info', label: 'Сведения о родителях / опекунах', type: 'textarea', placeholder: 'ФИО, место работы, контактные данные, степень участия в воспитании' },
+      { section: 'Жилищно-бытовые условия' },
+      { id: 'living_conditions', label: 'Жилищные условия', type: 'radio', options: ['Благоприятные (собственное жильё, отдельная комната)', 'Удовлетворительные (стеснённые условия)', 'Неудовлетворительные (нет условий для учёбы)', 'Требуют улучшения'] },
+      { id: 'living_detail', label: 'Уточнение по условиям проживания', type: 'textarea', placeholder: 'Есть ли рабочее место, условия для выполнения домашних заданий...' },
+      { section: 'Социально-психологический климат' },
+      { id: 'family_climate', label: 'Психологический климат', type: 'radio', options: ['Благоприятный, тёплые отношения', 'Нестабильный, конфликты', 'Напряжённый, риск насилия', 'Формальные отношения, безразличие'] },
+      { id: 'parenting_style', label: 'Стиль воспитания', type: 'radio', options: ['Гармоничный, уважительный', 'Гиперопека', 'Попустительский, безнадзорность', 'Авторитарный, жёсткий', 'Непоследовательный'] },
+      { id: 'parent_interest', label: 'Интерес родителей к учёбе', type: 'radio', options: ['Активно участвуют, поддерживают', 'Эпизодически интересуются', 'Практически не участвуют', 'Противодействуют школе'] },
+      { section: 'Материальное положение' },
+      { id: 'financial', label: 'Материальное положение', type: 'radio', options: ['Стабильное, достаточное', 'Ограниченное, трудности', 'Малообеспеченная семья', 'Крайне тяжёлое положение'] },
+      { id: 'benefits', label: 'Льготы и поддержка', type: 'text', placeholder: 'Многодетная, малообеспеченная, состоит на учёте...' },
+      { section: 'Социальная адаптация ребёнка' },
+      { id: 'school_adapt', label: 'Адаптация в школе', type: 'radio', options: ['Хорошая, комфортно себя чувствует', 'Удовлетворительная, есть трудности', 'Дезадаптация, серьёзные проблемы'] },
+      { id: 'peers_relations', label: 'Взаимоотношения со сверстниками', type: 'radio', options: ['Позитивные, включён в коллектив', 'Избирательные, ограниченный круг общения', 'Трудности в общении', 'Изоляция, конфликты, буллинг'] },
+      { id: 'leisure', label: 'Организация досуга', type: 'textarea', placeholder: 'Кружки, секции, клубы...' },
+      { section: 'Учёт и профилактика' },
+      { id: 'registration', label: 'Состоит на учёте', type: 'radio', options: ['Нет, не состоит', 'ВШУ (внутришкольный учёт)', 'КДН и ЗП', 'ПДН (полиция)', 'Несколько видов учёта'] },
+      { id: 'registration_reason', label: 'Причина постановки на учёт', type: 'textarea', placeholder: 'Пропуски, правонарушения, неблагоприятная семейная ситуация...' },
+      { id: 'socped_work', label: 'Проводимая социально-педагогическая работа', type: 'textarea', placeholder: 'Беседы с ребёнком и родителями, посещение на дому...' },
+      { id: 'dynamics', label: 'Динамика ситуации', type: 'radio', options: ['Положительная', 'Без изменений', 'Ухудшение ситуации'] },
+      { section: 'Выводы и рекомендации' },
+      { id: 'conclusion', label: 'Вывод о социальной ситуации', type: 'textarea', placeholder: 'Краткая оценка социального положения ребёнка и семьи' },
+      { id: 'recommendations', label: 'Рекомендации', type: 'textarea', placeholder: 'Меры поддержки, куда направить, с кем взаимодействовать...' }
+    ];
+    if (['pmpk','opeka','kdnzp','court'].includes(state.purpose)) {
+      spec.push(
+        { section: 'Для официального документа' },
+        { id: 'official_conclusion', label: 'Официальное заключение', type: 'textarea', placeholder: 'Итоговое заключение для комиссии / органа', required: true }
+      );
+    }
+  }
+
+  return [...base, ...spec];
+}
+
+// ─── Form builder ─────────────────────────────────
+function buildForm() {
+  const schema = getSchema();
+  const titles = {
+    teacher: 'Данные — классный руководитель',
+    logoped: 'Данные — логопед',
+    psycholog: 'Данные — психолог',
+    defektolog: 'Данные — дефектолог',
+    socsped: 'Данные — социальный педагог'
+  };
+  document.getElementById('form-heading').textContent = titles[state.spec];
+
+  let html = '';
+  for (const f of schema) {
+    if (f.section) {
+      html += `<div class="section-label">${f.section}</div>`;
+      continue;
+    }
+    const val = state.formData[f.id] || '';
+    const req = f.required ? ' <span style="color:var(--rose)">*</span>' : '';
+    html += `<div class="form-group">`;
+    html += `<label class="form-label" for="f-${f.id}">${f.label}${req}</label>`;
+
+    if (f.type === 'text') {
+      html += `<input class="form-input" type="text" id="f-${f.id}" placeholder="${f.placeholder || ''}" value="${esc(val)}">`;
+    } else if (f.type === 'textarea') {
+      html += `<textarea class="form-textarea" id="f-${f.id}" placeholder="${f.placeholder || ''}">${esc(val)}</textarea>`;
+    } else if (f.type === 'radio') {
+      const isOtherVal = val && !f.options.includes(val);
+      html += `<div class="radio-list">`;
+      for (const opt of f.options) {
+        const checked = val === opt ? 'checked' : '';
+        const cls = val === opt ? 'radio-row selected' : 'radio-row';
+        html += `<div class="${cls}" onclick="pickRadio('f-${f.id}','${escA(opt)}',this)">
+          <input type="radio" name="f-${f.id}" value="${escA(opt)}" ${checked}>
+          <label>${opt}</label>
+        </div>`;
+      }
+      html += `<button type="button" class="radio-other-btn${isOtherVal ? ' active' : ''}" onclick="toggleOther('${f.id}', this)">+ своё</button>`;
+      html += `<div class="other-input-wrap${isOtherVal ? ' show' : ''}" id="ow-${f.id}">
+        <input class="form-input" type="text" id="other-${f.id}" placeholder="Введите своё значение..." value="${esc(isOtherVal ? val : '')}">
+      </div>`;
+      html += `</div>`;
+    }
+    html += `</div>`;
+  }
+  document.getElementById('form-body').innerHTML = html;
+}
+
+function pickRadio(name, val, el) {
+  document.querySelectorAll(`[name="${name}"]`).forEach(r => r.closest('.radio-row').classList.remove('selected'));
+  el.classList.add('selected');
+  el.querySelector('input').checked = true;
+  const fid = name.replace('f-', '');
+  const ow = document.getElementById('ow-' + fid);
+  const ob = ow ? ow.previousElementSibling : null;
+  if (ow) ow.classList.remove('show');
+  if (ob && ob.classList.contains('radio-other-btn')) ob.classList.remove('active');
+}
+
+function toggleOther(fid, btn) {
+  const ow = document.getElementById('ow-' + fid);
+  if (!ow) return;
+  const isOpen = ow.classList.contains('show');
+  if (isOpen) {
+    ow.classList.remove('show');
+    btn.classList.remove('active');
+  } else {
+    document.querySelectorAll(`[name="f-${fid}"]`).forEach(r => {
+      r.closest('.radio-row').classList.remove('selected');
+      r.checked = false;
+    });
+    ow.classList.add('show');
+    btn.classList.add('active');
+    document.getElementById('other-' + fid)?.focus();
+  }
+}
+
+function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function escA(s) { return String(s).replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+
+function collectForm() {
+  const schema = getSchema();
+  const data = {};
+  for (const f of schema) {
+    if (f.section) continue;
+    if (f.type === 'radio') {
+      const otherEl = document.getElementById('other-' + f.id);
+      const otherWrap = document.getElementById('ow-' + f.id);
+      if (otherWrap && otherWrap.classList.contains('show') && otherEl && otherEl.value.trim()) {
+        data[f.id] = otherEl.value.trim();
+      } else {
+        const ch = document.querySelector(`[name="f-${f.id}"]:checked`);
+        if (ch) data[f.id] = ch.value;
+      }
+    } else {
+      const el = document.getElementById('f-' + f.id);
+      if (el) data[f.id] = el.value.trim();
+    }
+  }
+  state.formData = data;
+  return data;
+}
+
+// ─── Prompt builder ───────────────────────────────
+function buildPrompt(data) {
+  const sp = SPEC_LABELS[state.spec];
+  const pur = PURPOSE_LABELS[state.purpose] || state.purpose;
+  const isPmpk = state.purpose === 'pmpk';
+
+  const lines = [
+    `Ты — опытный методист, который помогает педагогам оформлять официальные характеристики.`,
+    `Специалист: ${sp}`,
+    `Назначение характеристики: ${pur}`,
+    ``,
+    `ТВОЯ ЗАДАЧА:`,
+    `Перевести данные, которые предоставил специалист, в связный читаемый текст официальной характеристики.`,
+    `Данные специалиста — это «сырой» материал (короткие пометки, выбранные варианты). Твоя работа — оформить их профессиональным педагогическим языком.`,
+    ``,
+    `ЖЁСТКИЕ ПРАВИЛА:`,
+    `- Пиши ТОЛЬКО на русском языке. Никаких английских слов, даже случайно.`,
+    `- Все факты — ТОЛЬКО из предоставленных данных.`,
+    `- Не домысливай: если поле не заполнено — эта тема не попадает в характеристику.`,
+    `- Не смягчай и не усиливай написанное.`,
+    ``,
+    `КАК ПИСАТЬ:`,
+    `- Переводи пометки в полные предложения официального стиля.`,
+    `- Связывай блоки плавными переходами — цельный документ, не список ответов.`,
+    `- Профессиональная терминология педагогики${sp === 'Логопед' || sp === 'Дефектолог' ? ' и коррекционной педагогики' : ''}.`,
+    `- Ученик в третьем лице — по имени или «обучающийся».`,
+    isPmpk
+      ? `- Документ для ПМПК: строгая структура, официальный язык, чёткое заключение и рекомендации.`
+      : `- Деловой стиль, без канцелярита, ёмко.`,
+    ``,
+    `СТРУКТУРА:`,
+    `1. Шапка: учреждение (если указано), «ХАРАКТЕРИСТИКА», ФИО, класс, период наблюдения.`,
+    `2. Основной текст по смысловым разделам (без нумерации — сплошным текстом с абзацами).`,
+    isPmpk
+      ? `3. Заключение и рекомендации.`
+      : `3. Краткий вывод или рекомендации (если данные есть).`,
+    `4. Подпись: должность, «_______________ / ФИО /», дата «___________».`,
+    ``,
+    `ДАННЫЕ СПЕЦИАЛИСТА:`,
+    `---`
+  ];
+
+  const schema = getSchema();
+  for (const f of schema) {
+    if (f.section) continue;
+    if (data[f.id]) lines.push(`${f.label}: ${data[f.id]}`);
+  }
+
+  lines.push(`---`);
+  lines.push(`Напиши готовую характеристику. Только текст документа — без пояснений, без комментариев, без markdown-разметки.`);
+  return lines.join('\n');
+}
+
+// ─── Generate ─────────────────────────────────────
+async function generate() {
+  const data = collectForm();
+  const missing = getSchema().filter(f => f.required && !data[f.id]);
+  if (missing.length > 0) {
+    alert('Заполните обязательные поля:\n' + missing.map(f => '• ' + f.label).join('\n'));
+    return;
+  }
+
+  hide('step-1'); hide('step-2'); show('step-3');
+  show('loading-area'); hide('result-area'); hide('error-area');
+  prog(3);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  try {
+    const resp = await fetch('/api/generate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt: buildPrompt(data) })
+    });
+
+    const json = await resp.json();
+    if (!resp.ok) throw new Error(json.error || `Ошибка ${resp.status}`);
+
+    const text = json.text || '';
+    hide('loading-area'); show('result-area');
+
+    document.getElementById('result-tags').innerHTML = `
+      <span class="tag tag-green">${SPEC_LABELS[state.spec]}</span>
+      <span class="tag tag-gold">${PURPOSE_LABELS[state.purpose] || state.purpose}</span>
+      ${data.name  ? `<span class="tag tag-gray">${esc(data.name)}</span>` : ''}
+      ${data.class ? `<span class="tag tag-gray">${esc(data.class)}</span>` : ''}
+    `;
+    document.getElementById('result-text').textContent = text;
+    window._text = text;
+
+  } catch (e) {
+    hide('loading-area'); show('error-area');
+    document.getElementById('error-msg').textContent =
+      e.message + '\n\nПроверьте подключение и попробуйте ещё раз.';
+  }
+}
+
+function copyText() {
+  navigator.clipboard.writeText(window._text || '').then(() => {
+    const btn = document.getElementById('copy-btn');
+    btn.textContent = '✓ Скопировано';
+    btn.classList.add('done');
+    setTimeout(() => { btn.textContent = 'Скопировать'; btn.classList.remove('done'); }, 2000);
+  });
+}
+
+function editRegen() {
+  hide('step-3'); show('step-2'); buildForm(); prog(2);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  setTimeout(() => {
+    for (const f of getSchema()) {
+      if (f.section) continue;
+      const val = state.formData[f.id];
+      if (!val) continue;
+      if (f.type === 'radio') {
+        const isOtherVal = !f.options.includes(val);
+        if (isOtherVal) {
+          const btn = document.querySelector(`button.radio-other-btn[onclick*="'${f.id}'"]`);
+          const ow = document.getElementById('ow-' + f.id);
+          const inp = document.getElementById('other-' + f.id);
+          if (btn) btn.classList.add('active');
+          if (ow) ow.classList.add('show');
+          if (inp) inp.value = val;
+        } else {
+          document.querySelectorAll(`[name="f-${f.id}"]`).forEach(r => {
+            if (r.value === val) { r.checked = true; r.closest('.radio-row').classList.add('selected'); }
+          });
+        }
+      } else {
+        const el = document.getElementById('f-' + f.id);
+        if (el) el.value = val;
+      }
+    }
+  }, 50);
+}
+
+function restart() {
+  state.spec = null; state.purpose = null; state.formData = {};
+  document.querySelectorAll('.spec-btn').forEach(b => b.classList.remove('selected'));
+  document.getElementById('purpose-card').style.display = 'none';
+  document.getElementById('btn-next1').disabled = true;
+  hide('step-2'); hide('step-3'); show('step-1'); prog(1);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ─── Download Word ────────────────────────────────
+async function downloadWord() {
+  const text = window._text || '';
+  if (!text) return;
+  const btn = document.getElementById('word-btn');
+  btn.textContent = '⏳ Создаю файл...';
+  btn.disabled = true;
+
+  try {
+    const { Document, Packer, Paragraph, TextRun, AlignmentType } = window.docx;
+    const data = state.formData;
+
+    const paragraphs = text.split('\n').map(line => {
+      const trimmed = line.trim();
+      if (!trimmed) return new Paragraph({ spacing: { after: 80 } });
+      const isBold = trimmed === trimmed.toUpperCase() && trimmed.length > 3;
+      return new Paragraph({
+        alignment: AlignmentType.JUSTIFIED,
+        spacing: { after: 120, line: 276 },
+        children: [new TextRun({
+          text: trimmed,
+          size: 24,
+          font: 'Times New Roman',
+          bold: isBold
+        })]
+      });
+    });
+
+    const doc = new Document({
+      sections: [{
+        properties: {
+          page: {
+            size: { width: 11906, height: 16838 },
+            margin: { top: 1701, right: 1134, bottom: 1134, left: 1701 }
+          }
+        },
+        children: paragraphs
+      }]
+    });
+
+    const buffer = await Packer.toBlob(doc);
+    const url = URL.createObjectURL(buffer);
+    const a = document.createElement('a');
+    const name = data.name ? data.name.split(' ')[0] : 'характеристика';
+    a.href = url;
+    a.download = `характеристика_${name}.docx`;
+    a.click();
+    URL.revokeObjectURL(url);
+    btn.textContent = '✓ Скачано';
+    setTimeout(() => { btn.textContent = '📄 Скачать Word'; btn.disabled = false; }, 2500);
+  } catch(e) {
+    btn.textContent = '📄 Скачать Word';
+    btn.disabled = false;
+    alert('Не удалось создать файл: ' + e.message);
+  }
+}
+</script>
+</body>
+</html>

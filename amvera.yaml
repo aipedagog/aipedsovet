@@ -1,0 +1,14 @@
+meta:
+  environment: nodejs
+  toolchain:
+    name: npm
+    version: latest
+build:
+  skip: false
+  additionalCommands: npm ci
+  artifacts:
+    "*": /
+run:
+  command: PORT=80 HOSTNAME=0.0.0.0 node server.js
+  containerPort: "80"
+  servicePort: "80"
