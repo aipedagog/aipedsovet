@@ -4,9 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Нейропедсовет — ИИ-агент для педагогов</title>
+<meta name="description" content="Нейропедсовет — ИИ-агент для педагогов. Вы описываете ребёнка — мы составляем готовый документ педагогическим языком.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Нейропедсовет — ИИ-агент для педагогов">
+<meta property="og:description" content="Вы описываете ребёнка — мы составляем готовый документ педагогическим языком. Для классных руководителей, логопедов, психологов, дефектологов.">
+<meta property="og:image" content="https://aipedsovet-zosay.amvera.io/logo.jpeg">
+<meta property="og:url" content="https://aipedsovet-zosay.amvera.io/">
+<meta property="og:site_name" content="Нейропедсовет">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://aipedsovet-zosay.amvera.io/logo.jpeg">
+<link rel="icon" href="/logo.jpeg" type="image/jpeg">
+<link rel="apple-touch-icon" href="/logo.jpeg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="https://unpkg.com/docx@7.8.2/build/index.js" integrity="sha384-OLBgp1GsljhM2TJ+sbHjaiH9txEUvgdDTAzHv2P24donTt6/529l+9Ua0vFImLlb" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/docx@7.8.2/build/index.js"></script>
 <style>
 :root {
   --cream: #F8F5F0;
@@ -1756,6 +1767,7 @@ async function downloadWord() {
   btn.disabled = true;
 
   try {
+    if (!window.docx) throw new Error('Библиотека docx не загрузилась. Обновите страницу и попробуйте снова.');
     const { Document, Packer, Paragraph, TextRun, AlignmentType } = window.docx;
     const data = state.formData;
 
