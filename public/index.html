@@ -203,11 +203,11 @@ body {
 .donate-modal {
   background: linear-gradient(135deg, #FFFAF2 0%, #FFF5E6 100%);
   border-radius: 18px;
-  padding: 30px 26px 26px;
-  max-width: 400px;
+  padding: 30px 28px 26px;
+  max-width: 420px;
   width: 100%;
   box-shadow: 0 12px 48px rgba(13,29,72,0.22);
-  text-align: center;
+  text-align: left;
   position: relative;
   animation: modal-in 0.22s ease;
 }
@@ -880,29 +880,28 @@ body {
   text-align: center;
 }
 
-.donate-heart { font-size: 30px; margin-bottom: 6px; }
+.donate-heart { font-size: 28px; margin-bottom: 8px; display: block; }
 
 .donate-heading {
   font-family: 'Playfair Display', serif;
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 700;
   color: var(--ink);
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 .donate-text {
-  font-size: 13px;
-  line-height: 1.7;
+  font-size: 13.5px;
+  line-height: 1.75;
   color: var(--ink-soft);
-  max-width: 440px;
-  margin: 0 auto 18px;
+  margin-bottom: 20px;
 }
 
 .donate-amounts {
   display: flex;
   gap: 7px;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: flex-start;
   margin-bottom: 13px;
 }
 
@@ -929,7 +928,7 @@ body {
   display: flex;
   gap: 10px;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   flex-wrap: wrap;
 }
 
@@ -969,6 +968,7 @@ body {
   font-size: 11px;
   color: var(--ink-muted);
   margin-top: 11px;
+  text-align: left;
 }
 
 /* ─── ERROR ─── */
@@ -1238,7 +1238,10 @@ body {
       <input type="number" id="donate-amount" class="donate-input" value="100" min="100" step="1">
       <button class="btn-donate" id="donate-btn" onclick="donate()">❤️ Поддержать автора</button>
     </div>
-    <input type="email" id="donate-email" class="donate-input" placeholder="Ваш e-mail (для чека)" style="width:100%;margin-top:9px;text-align:left;">
+    <div style="width:100%;margin-top:9px;">
+      <input type="email" id="donate-email" class="donate-input" placeholder="your@email.ru" style="width:100%;text-align:left;">
+      <div style="font-size:11px;color:var(--ink-muted);margin-top:5px;text-align:left;">E-mail нужен для отправки фискального чека — это требование законодательства (54-ФЗ)</div>
+    </div>
     <div class="donate-note">Оплата картой или СБП · Безопасно через ЮKassa</div>
   </div>
 </div>
