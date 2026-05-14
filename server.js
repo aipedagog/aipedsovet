@@ -1,9 +1,44 @@
 const express = require('express');
 const Anthropic = require('@anthropic-ai/sdk');
+const https = require('https');
 const path = require('path');
 
 const app = express();
+
+// Trust one hop of reverse proxy (Amvera load balancer).
+// With trust proxy=1, req.ip reflects the real client IP from x-forwarded-for
+// rather than the proxy's IP, and cannot be spoofed by clients.
+app.set('trust proxy', 1);
+
 app.use(express.json({ limit: '20kb' }));
+
+// Security headers
+app.use((req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader('X-XSS-Protection', '1; mode=block');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.setHeader(
+    'Content-Security-Policy',
+    "default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'"
+  );
+  next();
+});
+
+// CORS: allow only our own origin in production
+const ALLOWED_ORIGIN = process.env.ALLOWED_ORIGIN || null;
+app.use('/api', (req, res, next) => {
+  const origin = req.headers.origin;
+  if (ALLOWED_ORIGIN && origin && origin !== ALLOWED_ORIGIN) {
+    return res.status(403).json({ error: 'Forbidden' });
+  }
+  if (origin) res.setHeader('Access-Control-Allow-Origin', origin);
+  res.setHeader('Access-Control-Allow-Methods', 'POST');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  if (req.method === 'OPTIONS') return res.sendStatus(204);
+  next();
+});
+
 app.use(express.static(path.join(__dirname, 'public')));
 
 const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
@@ -32,7 +67,8 @@ function isRateLimited(ip) {
 }
 
 app.post('/api/generate', async (req, res) => {
-  const ip = req.headers['x-forwarded-for']?.split(',')[0].trim() || req.socket.remoteAddress;
+  // req.ip is resolved correctly thanks to trust proxy=1
+  const ip = req.ip || req.socket.remoteAddress;
   if (isRateLimited(ip)) {
     return res.status(429).json({ error: 'Слишком много запросов. Подождите минуту и попробуйте снова.' });
   }
@@ -51,6 +87,67 @@ app.post('/api/generate', async (req, res) => {
   } catch (error) {
     console.error('API error:', error.message);
     res.status(500).json({ error: 'Ошибка при генерации. Попробуйте ещё раз.' });
+  }
+});
+
+app.post('/api/donate', async (req, res) => {
+  const ip = req.ip || req.socket.remoteAddress;
+  if (isRateLimited(ip)) {
+    return res.status(429).json({ error: 'Слишком много запросов. Подождите минуту.' });
+  }
+
+  const amount = parseFloat(req.body.amount);
+  if (!amount || isNaN(amount) || amount < 100) {
+    return res.status(400).json({ error: 'Минимальная сумма доната — 100 ₽' });
+  }
+
+  const shopId = process.env.YUKASSA_SHOP_ID;
+  const secretKey = process.env.YUKASSA_SECRET_KEY;
+  if (!shopId || !secretKey) {
+    return res.status(503).json({ error: 'Платёж временно недоступен' });
+  }
+
+  const returnUrl = process.env.ALLOWED_ORIGIN || 'https://aipedsovet-zosay.amvera.io';
+  const idempotenceKey = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+  const body = JSON.stringify({
+    amount: { value: amount.toFixed(2), currency: 'RUB' },
+    confirmation: { type: 'redirect', return_url: returnUrl },
+    description: 'Поддержка проекта Нейропедсовет',
+    capture: true
+  });
+
+  try {
+    const data = await new Promise((resolve, reject) => {
+      const opts = {
+        hostname: 'api.yookassa.ru',
+        path: '/v3/payments',
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Basic ' + Buffer.from(`${shopId}:${secretKey}`).toString('base64'),
+          'Idempotence-Key': idempotenceKey,
+          'Content-Length': Buffer.byteLength(body)
+        }
+      };
+      const reqYK = https.request(opts, r => {
+        let raw = '';
+        r.on('data', c => raw += c);
+        r.on('end', () => { try { resolve(JSON.parse(raw)); } catch { reject(new Error('Bad response')); } });
+      });
+      reqYK.on('error', reject);
+      reqYK.write(body);
+      reqYK.end();
+    });
+
+    if (data.confirmation && data.confirmation.confirmation_url) {
+      res.json({ url: data.confirmation.confirmation_url });
+    } else {
+      console.error('YooKassa error:', JSON.stringify(data));
+      res.status(500).json({ error: 'Ошибка создания платежа' });
+    }
+  } catch (error) {
+    console.error('Donate error:', error.message);
+    res.status(500).json({ error: 'Ошибка при создании платежа. Попробуйте ещё раз.' });
   }
 });
 

@@ -798,6 +798,129 @@ body {
   flex-wrap: wrap;
 }
 
+/* ─── DONATE BLOCK ─── */
+.result-head-btns {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.btn-donate-mini {
+  flex-shrink: 0;
+  padding: 7px 13px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,210,100,0.35);
+  background: rgba(255,200,50,0.1);
+  font-family: 'Mulish', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: #FFD97A;
+  cursor: pointer;
+  transition: all 0.13s;
+  white-space: nowrap;
+}
+.btn-donate-mini:hover { background: rgba(255,200,50,0.2); }
+
+.donate-block {
+  border-top: 2px solid #F0D9A8;
+  padding: 22px 20px 24px;
+  background: linear-gradient(135deg, #FFFAF2 0%, #FFF5E6 100%);
+  border-radius: 0 0 var(--radius) var(--radius);
+  text-align: center;
+}
+
+.donate-heart { font-size: 30px; margin-bottom: 6px; }
+
+.donate-heading {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.donate-text {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  max-width: 440px;
+  margin: 0 auto 18px;
+}
+
+.donate-amounts {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 13px;
+}
+
+.donate-amount-btn {
+  padding: 7px 16px;
+  border-radius: 20px;
+  border: 1.5px solid #E8C87A;
+  background: #fff;
+  font-family: 'Mulish', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: #7A5920;
+  cursor: pointer;
+  transition: all 0.13s;
+}
+.donate-amount-btn:hover { background: #FDF0D5; }
+.donate-amount-btn.active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #fff;
+}
+
+.donate-input-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.donate-input {
+  width: 110px;
+  padding: 9px 12px;
+  border: 1.5px solid #E8C87A;
+  border-radius: 8px;
+  font-family: 'Mulish', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  outline: none;
+  background: #fff;
+  text-align: center;
+}
+.donate-input:focus { border-color: var(--gold); }
+
+.btn-donate {
+  padding: 10px 22px;
+  border-radius: 9px;
+  border: none;
+  background: linear-gradient(135deg, #C4933A, #E0A84A);
+  font-family: 'Mulish', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.15s;
+  box-shadow: 0 2px 10px rgba(196,147,58,0.35);
+}
+.btn-donate:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(196,147,58,0.45); }
+.btn-donate:active { transform: none; }
+.btn-donate:disabled { opacity: 0.65; cursor: default; transform: none; }
+
+.donate-note {
+  font-size: 11px;
+  color: var(--ink-muted);
+  margin-top: 11px;
+}
+
 /* ─── ERROR ─── */
 .error-card {
   background: var(--white);
@@ -1164,7 +1287,10 @@ body {
           <h2>Характеристика готова</h2>
           <p>Скопируйте или скачайте в Word</p>
         </div>
-        <button class="btn-copy" id="copy-btn" onclick="copyText()">Скопировать</button>
+        <div class="result-head-btns">
+          <button class="btn-copy" id="copy-btn" onclick="copyText()">Скопировать</button>
+          <button class="btn-donate-mini" onclick="scrollToDonate()">❤️ Поддержать</button>
+        </div>
       </div>
       <div class="result-tags" id="result-tags"></div>
       <div class="result-text" id="result-text"></div>
@@ -1173,9 +1299,31 @@ body {
           style="background:#EBF3FF;border-color:#B8D0F5;color:#1A4A8A;">
           📄 Скачать Word
         </button>
+        <button class="btn-secondary" id="copy-btn-2" onclick="copyText2()">📋 Скопировать текст</button>
         <button class="btn-secondary" onclick="editRegen()">✏️ Изменить данные</button>
         <button class="btn-secondary" onclick="generate()">↻ Сгенерировать заново</button>
         <button class="btn-secondary" onclick="restart()">+ Новая характеристика</button>
+      </div>
+      <div class="donate-block" id="donate-block">
+        <div class="donate-heart">❤️</div>
+        <div class="donate-heading">Поддержите проект</div>
+        <div class="donate-text">
+          Этот сервис бесплатный — и таким останется.<br>
+          Я создала его для педагогов и оплачиваю API-токены из своего кармана.
+          Если хотите поддержать меня, чтобы я могла развиваться и делать новые проекты —
+          буду очень рада любому донату ❤️
+        </div>
+        <div class="donate-amounts">
+          <button class="donate-amount-btn active" onclick="setDonateAmount(100, this)">100 ₽</button>
+          <button class="donate-amount-btn" onclick="setDonateAmount(200, this)">200 ₽</button>
+          <button class="donate-amount-btn" onclick="setDonateAmount(500, this)">500 ₽</button>
+          <button class="donate-amount-btn" onclick="setDonateAmount(1000, this)">1 000 ₽</button>
+        </div>
+        <div class="donate-input-row">
+          <input type="number" id="donate-amount" class="donate-input" value="100" min="100" step="1">
+          <button class="btn-donate" id="donate-btn" onclick="donate()">❤️ Поддержать автора</button>
+        </div>
+        <div class="donate-note">Оплата картой или СБП · Безопасно через ЮKassa</div>
       </div>
     </div>
 
@@ -1813,6 +1961,52 @@ async function downloadWord() {
     btn.textContent = '📄 Скачать Word';
     btn.disabled = false;
     alert('Не удалось создать файл: ' + e.message);
+  }
+}
+
+function copyText2() {
+  navigator.clipboard.writeText(window._text || '').then(() => {
+    const btn = document.getElementById('copy-btn-2');
+    btn.textContent = '✓ Скопировано';
+    btn.classList.add('done');
+    setTimeout(() => { btn.textContent = '📋 Скопировать текст'; btn.classList.remove('done'); }, 2000);
+  });
+}
+
+function scrollToDonate() {
+  document.getElementById('donate-block').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function setDonateAmount(val, btn) {
+  document.getElementById('donate-amount').value = val;
+  document.querySelectorAll('.donate-amount-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+async function donate() {
+  const amount = parseFloat(document.getElementById('donate-amount').value);
+  if (!amount || amount < 100) { alert('Минимальная сумма — 100 ₽'); return; }
+  const btn = document.getElementById('donate-btn');
+  btn.textContent = '⏳ Создаю платёж...';
+  btn.disabled = true;
+  try {
+    const r = await fetch('/api/donate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ amount })
+    });
+    const data = await r.json();
+    if (data.url) {
+      window.location.href = data.url;
+    } else {
+      alert(data.error || 'Ошибка создания платежа');
+      btn.textContent = '❤️ Поддержать автора';
+      btn.disabled = false;
+    }
+  } catch {
+    alert('Ошибка соединения. Попробуйте ещё раз.');
+    btn.textContent = '❤️ Поддержать автора';
+    btn.disabled = false;
   }
 }
 </script>
