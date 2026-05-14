@@ -143,7 +143,8 @@ app.post('/api/donate', async (req, res) => {
       res.json({ url: data.confirmation.confirmation_url });
     } else {
       console.error('YooKassa error:', JSON.stringify(data));
-      res.status(500).json({ error: 'Ошибка создания платежа' });
+      const msg = data.description || data.message || 'Ошибка создания платежа';
+      res.status(500).json({ error: msg });
     }
   } catch (error) {
     console.error('Donate error:', error.message);
