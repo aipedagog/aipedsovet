@@ -97,8 +97,12 @@ app.post('/api/donate', async (req, res) => {
   }
 
   const amount = parseFloat(req.body.amount);
+  const email = typeof req.body.email === 'string' ? req.body.email.trim() : '';
   if (!amount || isNaN(amount) || amount < 100) {
     return res.status(400).json({ error: 'Минимальная сумма доната — 100 ₽' });
+  }
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return res.status(400).json({ error: 'Некорректный e-mail' });
   }
 
   const shopId = process.env.YUKASSA_SHOP_ID;
@@ -113,7 +117,18 @@ app.post('/api/donate', async (req, res) => {
     amount: { value: amount.toFixed(2), currency: 'RUB' },
     confirmation: { type: 'redirect', return_url: returnUrl },
     description: 'Поддержка проекта Нейропедсовет',
-    capture: true
+    capture: true,
+    receipt: {
+      customer: { email },
+      items: [{
+        description: 'Добровольное пожертвование',
+        quantity: '1.00',
+        amount: { value: amount.toFixed(2), currency: 'RUB' },
+        vat_code: 1,
+        payment_mode: 'full_payment',
+        payment_subject: 'service'
+      }]
+    }
   });
 
   try {

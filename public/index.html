@@ -1238,6 +1238,7 @@ body {
       <input type="number" id="donate-amount" class="donate-input" value="100" min="100" step="1">
       <button class="btn-donate" id="donate-btn" onclick="donate()">❤️ Поддержать автора</button>
     </div>
+    <input type="email" id="donate-email" class="donate-input" placeholder="Ваш e-mail (для чека)" style="width:100%;margin-top:9px;text-align:left;">
     <div class="donate-note">Оплата картой или СБП · Безопасно через ЮKassa</div>
   </div>
 </div>
@@ -2068,6 +2069,12 @@ function setDonateAmount(val, btn) {
 async function donate() {
   const amount = parseFloat(document.getElementById('donate-amount').value);
   if (!amount || amount < 100) { alert('Минимальная сумма — 100 ₽'); return; }
+  const email = (document.getElementById('donate-email').value || '').trim();
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    alert('Пожалуйста, введите e-mail — он нужен для отправки чека.');
+    document.getElementById('donate-email').focus();
+    return;
+  }
   const btn = document.getElementById('donate-btn');
   btn.textContent = '⏳ Создаю платёж...';
   btn.disabled = true;
@@ -2075,7 +2082,7 @@ async function donate() {
     const r = await fetch('/api/donate', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ amount })
+      body: JSON.stringify({ amount, email })
     });
     const data = await r.json();
     if (data.url) {
