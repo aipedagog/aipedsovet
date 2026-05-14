@@ -1240,7 +1240,11 @@ body {
     </div>
     <div style="width:100%;margin-top:9px;">
       <input type="email" id="donate-email" class="donate-input" placeholder="your@email.ru" style="width:100%;text-align:left;">
-      <div style="font-size:11px;color:var(--ink-muted);margin-top:5px;text-align:left;">E-mail нужен для отправки фискального чека — это требование законодательства (54-ФЗ)</div>
+      <div style="font-size:11px;color:var(--ink-muted);margin-top:5px;text-align:left;">
+        E-mail нужен для отправки фискального чека (требование 54-ФЗ). Нажимая «Поддержать автора», вы соглашаетесь с
+        <button onclick="closeDonateModal();document.getElementById('privacy-modal').classList.add('open')"
+          style="background:none;border:none;padding:0;color:var(--green-400);font-size:11px;cursor:pointer;text-decoration:underline;font-family:'Mulish',sans-serif;">политикой конфиденциальности</button>.
+      </div>
     </div>
     <div class="donate-note">Оплата картой или СБП · Безопасно через ЮKassa</div>
   </div>
@@ -1453,10 +1457,36 @@ body {
 
     <div class="footer-bottom">
       <span class="footer-copy">© 2025 Нейропедсовет · Все права защищены</span>
+      <button onclick="document.getElementById('privacy-modal').classList.add('open')"
+        style="background:none;border:none;color:rgba(255,255,255,0.35);font-size:11px;cursor:pointer;text-decoration:underline;font-family:'Mulish',sans-serif;">
+        Политика конфиденциальности
+      </button>
       <span class="footer-brand-name">Нейропедсовет</span>
     </div>
   </div>
 </footer>
+
+<!-- ─── PRIVACY MODAL ─── -->
+<div class="donate-modal-overlay" id="privacy-modal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="donate-modal" style="max-width:500px;max-height:80vh;overflow-y:auto;">
+    <button class="donate-modal-close" onclick="document.getElementById('privacy-modal').classList.remove('open')">✕</button>
+    <div class="donate-heading" style="margin-bottom:14px;">Политика конфиденциальности</div>
+    <div style="font-size:13px;line-height:1.75;color:var(--ink-soft);">
+      <p><strong>Оператор:</strong> Быковская Алёна Андреевна, ИП (marketolog.alena@gmail.com)</p>
+      <p style="margin-top:10px;"><strong>Какие данные собираются:</strong></p>
+      <ul style="margin:6px 0 0 18px;line-height:1.9;">
+        <li><strong>E-mail</strong> — при оформлении добровольного пожертвования, для отправки фискального чека через ЮКассу (54-ФЗ).</li>
+        <li><strong>Описание ребёнка</strong> — текст, который вы вводите в форму, передаётся в Claude API (Anthropic) для генерации характеристики. На серверах сайта не сохраняется.</li>
+        <li><strong>IP-адрес</strong> — используется только для защиты от автоматических запросов (rate limiting), не хранится.</li>
+      </ul>
+      <p style="margin-top:10px;"><strong>Цели обработки:</strong> генерация педагогических характеристик; проведение платежей и выдача фискальных чеков.</p>
+      <p style="margin-top:10px;"><strong>Третьи лица:</strong> e-mail передаётся в ЮКассу (АО «Национальная система платёжных карт» / ООО «ЮКасса») исключительно для проведения платежа и формирования чека.</p>
+      <p style="margin-top:10px;"><strong>Хранение:</strong> данные не хранятся на серверах сайта дольше времени обработки запроса.</p>
+      <p style="margin-top:10px;"><strong>Права пользователя:</strong> вы можете запросить удаление или уточнение своих данных, написав на marketolog.alena@gmail.com.</p>
+      <p style="margin-top:10px;"><strong>Основание:</strong> ФЗ-152 «О персональных данных», ФЗ-54 «О применении ККТ».</p>
+    </div>
+  </div>
+</div>
 
 <script>
 // ─── State ────────────────────────────────────────
@@ -1915,8 +1945,8 @@ async function generate() {
     hide('loading-area'); show('result-area');
 
     document.getElementById('result-tags').innerHTML = `
-      <span class="tag tag-green">${SPEC_LABELS[state.spec]}</span>
-      <span class="tag tag-gold">${PURPOSE_LABELS[state.purpose] || state.purpose}</span>
+      <span class="tag tag-green">${esc(SPEC_LABELS[state.spec] || state.spec)}</span>
+      <span class="tag tag-gold">${esc(PURPOSE_LABELS[state.purpose] || state.purpose)}</span>
       ${data.name  ? `<span class="tag tag-gray">${esc(data.name)}</span>` : ''}
       ${data.class ? `<span class="tag tag-gray">${esc(data.class)}</span>` : ''}
     `;
