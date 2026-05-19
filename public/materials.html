@@ -13,22 +13,22 @@
 <link rel="icon" href="/logo.jpeg" type="image/jpeg">
 <link rel="apple-touch-icon" href="/logo.jpeg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root {
-  --cream: #F8F5F0;
-  --cream-dark: #EDE8DF;
+  --cream: #F7F5EF;
+  --cream-dark: #E9E5DC;
   --green-50: #EEF2FB;
   --green-100: #C5D0EE;
   --green-200: #8AA0D8;
-  --green-400: #4A70BC;
-  --green-600: #2A4F96;
-  --green-800: #1A3272;
-  --green-900: #0D1D48;
-  --gold: #C4933A;
-  --gold-light: #F0D9A8;
-  --gold-pale: #FAF2E3;
-  --ink: #1C2235;
+  --green-400: #3A5CBF;
+  --green-600: #1A3A8F;
+  --green-800: #131B2E;
+  --green-900: #0F1E4A;
+  --gold: #E8820A;
+  --gold-light: #FFD5A0;
+  --gold-pale: #FFF3E6;
+  --ink: #131B2E;
   --ink-soft: #3D4E6B;
   --ink-muted: #5B6B8A;
   --ink-faint: #A0ADCC;
@@ -38,74 +38,60 @@
   --shadow-sm: 0 1px 4px rgba(13,29,72,0.07);
   --shadow-md: 0 4px 16px rgba(13,29,72,0.09);
   --shadow-lg: 0 8px 32px rgba(13,29,72,0.12);
-  --radius: 14px;
+  --radius: 16px;
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
-  font-family: 'Mulish', sans-serif;
-  background-color: #F4F3F0;
-  background-image: radial-gradient(circle, rgba(74,112,188,0.1) 1px, transparent 1px);
-  background-size: 24px 24px;
+  font-family: 'Golos Text', sans-serif;
+  background-color: var(--cream);
   min-height: 100vh;
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
 }
 
 /* ─── SIDE DECORATIONS ─── */
-.page-sides {
-  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-  pointer-events: none; z-index: 0; overflow: hidden;
-}
-.side-left {
-  position: absolute;
-  left: max(0px, calc(50vw - 620px));
-  top: 100px; width: 160px; opacity: 1; transform: translateX(-30px);
-}
-.side-right {
-  position: absolute;
-  right: max(0px, calc(50vw - 620px));
-  top: 60px; width: 175px; opacity: 1; transform: translateX(30px);
-}
-@media (max-width: 1300px) { .page-sides { display: none; } }
+.page-sides { display: none; }
 
 /* ─── TOP HEADER ─── */
 .top-header {
-  background: var(--green-900);
+  background: #FFFFFF;
   position: sticky; top: 0; z-index: 100;
-  box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+  border-bottom: 1px solid rgba(19,27,46,0.09);
+  box-shadow: 0 1px 8px rgba(19,27,46,0.06);
 }
 .top-header-inner {
   max-width: 1100px; margin: 0 auto;
-  padding: 11px 16px; display: flex; align-items: center; gap: 12px;
+  padding: 10px 16px; display: flex; align-items: center; gap: 12px;
 }
 .header-brand { flex: 1; min-width: 0; }
 .header-brand-link { text-decoration: none; display: inline-block; }
 .header-brand-name {
-  font-family: 'Playfair Display', serif;
-  font-size: 15px; font-weight: 700; color: #fff;
+  font-size: 15px; font-weight: 700; color: var(--green-600);
   line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  letter-spacing: -0.01em;
 }
-.header-brand-sub { font-size: 10px; color: rgba(255,255,255,0.4); font-weight: 500; margin-top: 1px; }
-.header-channels { display: flex; gap: 7px; flex-shrink: 0; }
+.header-brand-sub { font-size: 10px; color: var(--ink-muted); font-weight: 500; margin-top: 1px; }
+.header-channels { display: flex; gap: 6px; flex-shrink: 0; }
 .hch-btn {
   display: inline-flex; align-items: center; gap: 5px;
   padding: 7px 12px; border-radius: 8px;
-  font-family: 'Mulish', sans-serif; font-size: 11px; font-weight: 700;
+  font-size: 11px; font-weight: 700;
   text-decoration: none; transition: all 0.15s; border: 1px solid transparent;
   white-space: nowrap; cursor: pointer; background: none;
 }
-.hch-home { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.15); color: rgba(255,255,255,0.6); }
-.hch-home:hover { background: rgba(255,255,255,0.15); border-color: rgba(255,255,255,0.3); color: #fff; }
-.hch-tg { background: rgba(41,182,246,0.15); border-color: rgba(41,182,246,0.3); color: #7DD8F8; }
-.hch-tg:hover { background: rgba(41,182,246,0.28); border-color: rgba(41,182,246,0.55); color: #b3ecff; }
-.hch-max { background: rgba(114,105,232,0.15); border-color: rgba(114,105,232,0.3); color: #A89EEE; }
-.hch-max:hover { background: rgba(114,105,232,0.28); border-color: rgba(114,105,232,0.55); color: #C8C3F5; }
-.hch-donate { background: rgba(196,147,58,0.15); border-color: rgba(196,147,58,0.35); color: #FFCF6E; }
-.hch-donate:hover { background: rgba(196,147,58,0.28); border-color: rgba(196,147,58,0.6); color: #FFE099; }
-.hch-pro { background: rgba(91,79,207,0.15); border-color: rgba(91,79,207,0.35); color: #B8B0F0; }
-.hch-pro:hover { background: rgba(91,79,207,0.28); border-color: rgba(91,79,207,0.6); color: #D0CCFF; }
+.hch-home { background: transparent; border-color: rgba(19,27,46,0.15); color: var(--ink-soft); }
+.hch-home:hover { background: rgba(19,27,46,0.05); border-color: rgba(19,27,46,0.25); color: var(--ink); }
+.hch-tg { background: rgba(41,182,246,0.08); border-color: rgba(41,182,246,0.25); color: #0A7FAC; }
+.hch-tg:hover { background: rgba(41,182,246,0.15); border-color: rgba(41,182,246,0.4); color: #065E80; }
+.hch-max { background: rgba(114,105,232,0.08); border-color: rgba(114,105,232,0.22); color: #4F47C0; }
+.hch-max:hover { background: rgba(114,105,232,0.15); border-color: rgba(114,105,232,0.4); color: #3B35A0; }
+.hch-donate { background: var(--gold); border-color: var(--gold); color: #FFFFFF; padding: 7px 14px; }
+.hch-donate:hover { background: #D4720A; border-color: #D4720A; }
+.hch-active { background: var(--green-600); border-color: var(--green-600); color: #FFFFFF; pointer-events: none; cursor: default; }
+.hch-pro { background: rgba(91,79,207,0.07); border-color: rgba(91,79,207,0.22); color: #5B4FCF; }
+.hch-pro:hover { background: rgba(91,79,207,0.14); border-color: rgba(91,79,207,0.4); color: #4438AF; }
 
 /* ─── DONATE MODAL ─── */
 .modal-overlay {
@@ -133,12 +119,12 @@ body {
 }
 .modal-close:hover { color: var(--ink); }
 .donate-heart { font-size: 32px; margin-bottom: 10px; }
-.donate-heading { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--ink); margin-bottom: 10px; }
+.donate-heading { font-family: 'Golos Text', sans-serif; font-size: 20px; font-weight: 700; color: var(--ink); margin-bottom: 10px; }
 .donate-text { font-size: 13px; color: var(--ink-soft); line-height: 1.7; margin-bottom: 18px; }
 .donate-amounts { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
 .donate-amount-btn {
   padding: 7px 14px; border-radius: 8px; border: 1.5px solid var(--cream-dark);
-  background: var(--cream); font-family: 'Mulish', sans-serif; font-size: 13px; font-weight: 700;
+  background: var(--cream); font-family: 'Golos Text', sans-serif; font-size: 13px; font-weight: 700;
   color: var(--ink-soft); cursor: pointer; transition: all 0.13s;
 }
 .donate-amount-btn:hover { border-color: var(--gold); color: var(--gold); }
@@ -146,14 +132,14 @@ body {
 .donate-input-row { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
 .donate-input {
   padding: 9px 13px; border: 1.5px solid var(--cream-dark); border-radius: 9px;
-  font-family: 'Mulish', sans-serif; font-size: 14px; color: var(--ink);
+  font-family: 'Golos Text', sans-serif; font-size: 14px; color: var(--ink);
   background: var(--white); outline: none; transition: border-color 0.13s; width: 110px;
 }
 .donate-input:focus { border-color: var(--gold); }
 .btn-donate-submit {
   flex: 1; padding: 10px 16px; border-radius: 10px; border: none;
   background: linear-gradient(135deg, var(--gold) 0%, #E5A83E 100%);
-  color: #fff; font-family: 'Mulish', sans-serif; font-size: 13px; font-weight: 700;
+  color: #fff; font-family: 'Golos Text', sans-serif; font-size: 13px; font-weight: 700;
   cursor: pointer; transition: opacity 0.13s;
 }
 .btn-donate-submit:hover { opacity: 0.88; }
@@ -186,7 +172,7 @@ body {
 }
 .pdf-modal-title {
   flex: 1; min-width: 0;
-  font-family: 'Playfair Display', serif;
+  font-family: 'Golos Text', sans-serif;
   font-size: 15px; font-weight: 700; color: #fff;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
@@ -195,7 +181,7 @@ body {
   display: inline-flex; align-items: center; gap: 6px;
   padding: 7px 14px; border-radius: 8px;
   background: rgba(196,147,58,0.2); border: 1px solid rgba(196,147,58,0.4);
-  color: #FFCF6E; font-family: 'Mulish', sans-serif; font-size: 12px; font-weight: 700;
+  color: #FFCF6E; font-family: 'Golos Text', sans-serif; font-size: 12px; font-weight: 700;
   text-decoration: none; transition: all 0.13s;
 }
 .btn-pdf-download:hover { background: rgba(196,147,58,0.35); border-color: rgba(196,147,58,0.7); color: #FFE099; }
@@ -223,7 +209,7 @@ body {
   display: inline-flex; align-items: center; gap: 8px;
   padding: 12px 24px; border-radius: 10px;
   background: linear-gradient(135deg, var(--green-600) 0%, var(--green-400) 100%);
-  color: #fff; font-family: 'Mulish', sans-serif; font-size: 14px; font-weight: 700;
+  color: #fff; font-family: 'Golos Text', sans-serif; font-size: 14px; font-weight: 700;
   text-decoration: none; transition: opacity 0.13s;
 }
 .btn-open-pdf:hover { opacity: 0.85; }
@@ -251,7 +237,7 @@ body {
   letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 16px;
 }
 .hero-title {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Golos Text', sans-serif;
   font-size: clamp(26px, 5vw, 38px); font-weight: 700;
   color: var(--green-900); line-height: 1.2; margin-bottom: 12px;
 }
@@ -270,7 +256,7 @@ body {
 .filter-btn {
   padding: 7px 16px; border-radius: 20px;
   border: 1.5px solid var(--cream-dark); background: var(--white);
-  font-family: 'Mulish', sans-serif; font-size: 12px; font-weight: 700;
+  font-family: 'Golos Text', sans-serif; font-size: 12px; font-weight: 700;
   color: var(--ink-muted); cursor: pointer; transition: all 0.13s;
 }
 .filter-btn:hover { border-color: var(--green-200); color: var(--green-600); }
@@ -345,7 +331,7 @@ body {
 .cover-ph-pdf { background: #FEE9E8; color: #C0392B; }
 .cover-ph-doc { background: #E8F0FE; color: #2A4F96; }
 .cover-placeholder-title {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Golos Text', sans-serif;
   font-size: 14px; font-weight: 700; color: var(--green-800);
   text-align: center; line-height: 1.35;
 }
@@ -363,7 +349,7 @@ body {
   display: inline-flex; align-items: center; gap: 7px;
   padding: 10px 20px; border-radius: 10px;
   background: rgba(255,255,255,0.95);
-  color: var(--green-800); font-family: 'Mulish', sans-serif;
+  color: var(--green-800); font-family: 'Golos Text', sans-serif;
   font-size: 13px; font-weight: 700;
   box-shadow: 0 4px 16px rgba(0,0,0,0.2);
   pointer-events: none;
@@ -386,7 +372,7 @@ body {
 .badge-ppt { background: #FFF3E0; color: #E65100; }
 .material-category { font-size: 10px; font-weight: 600; color: var(--ink-faint); }
 .material-title {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Golos Text', sans-serif;
   font-size: 16px; font-weight: 700; color: var(--ink); line-height: 1.35;
 }
 .material-desc { font-size: 13px; color: var(--ink-muted); line-height: 1.65; }
@@ -401,11 +387,11 @@ body {
 .btn-download {
   display: inline-flex; align-items: center; gap: 5px;
   padding: 7px 14px; border-radius: 8px;
-  background: linear-gradient(135deg, var(--green-600) 0%, var(--green-400) 100%);
-  color: #fff; font-family: 'Mulish', sans-serif; font-size: 11px; font-weight: 700;
-  text-decoration: none; transition: opacity 0.13s; border: none; cursor: pointer;
+  background: var(--gold);
+  color: #fff; font-size: 11px; font-weight: 700;
+  text-decoration: none; transition: background 0.15s; border: none; cursor: pointer;
 }
-.btn-download:hover { opacity: 0.85; }
+.btn-download:hover { background: #D4720A; }
 
 /* ─── EMPTY STATE ─── */
 .empty-state {
@@ -415,7 +401,7 @@ body {
   border: 1.5px dashed var(--cream-dark);
 }
 .empty-state-icon { font-size: 52px; margin-bottom: 16px; line-height: 1; }
-.empty-state-title { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+.empty-state-title { font-family: 'Golos Text', sans-serif; font-size: 20px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
 .empty-state-text { font-size: 13px; color: var(--ink-muted); line-height: 1.7; max-width: 380px; margin: 0 auto; }
 
 /* ─── FOOTER ─── */
@@ -424,7 +410,7 @@ body {
 .footer-author { display: flex; align-items: center; gap: 16px; padding: 24px 18px 20px; border-bottom: 1px solid rgba(255,255,255,0.07); }
 .footer-photo { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; object-position: center top; border: 2.5px solid var(--green-400); flex-shrink: 0; }
 .footer-author-info { flex: 1; }
-.footer-author-name { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 700; color: #fff; }
+.footer-author-name { font-family: 'Golos Text', sans-serif; font-size: 16px; font-weight: 700; color: #fff; }
 .footer-author-role { font-size: 11px; color: var(--green-200); margin-top: 3px; font-weight: 500; line-height: 1.5; }
 .footer-personal-link {
   display: inline-flex; align-items: center; gap: 5px; margin-top: 8px;
@@ -445,7 +431,7 @@ body {
 .footer-ch-sub { font-size: 10px; color: rgba(255,255,255,0.4); margin-top: 1px; }
 .footer-bottom { padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
 .footer-copy { font-size: 11px; color: rgba(255,255,255,0.25); }
-.footer-brand-name { font-family: 'Playfair Display', serif; font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.35); }
+.footer-brand-name { font-family: 'Golos Text', sans-serif; font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.35); }
 
 /* ─── RESPONSIVE ─── */
 @media (max-width: 700px) {
@@ -510,12 +496,16 @@ body {
     </div>
     <div class="header-channels">
       <a href="/" class="hch-btn hch-home">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
-        <span class="lbl">Главная</span>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+        <span class="lbl">Характеристики</span>
       </a>
+      <div class="hch-btn hch-active">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        <span class="lbl">Методички</span>
+      </div>
       <a href="/pro" class="hch-btn hch-pro">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-        <span class="lbl">PRO-промпты</span>
+        <span class="lbl">Промты PRO</span>
       </a>
       <a href="https://t.me/alpedsovet" target="_blank" rel="noopener" class="hch-btn hch-tg">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-2.04 9.617c-.15.672-.54.837-1.096.52l-3.03-2.233-1.462 1.408c-.162.162-.297.297-.606.297l.213-3.075 5.607-5.065c.243-.216-.053-.336-.377-.12L6.64 14.69l-2.97-.924c-.645-.204-.66-.645.135-.956l11.598-4.473c.537-.195 1.007.12.16.91z"/></svg>
@@ -876,7 +866,7 @@ body {
     <div class="footer-bottom">
       <span class="footer-copy">© 2025 Нейропедсовет · Все права защищены</span>
       <button onclick="document.getElementById('privacy-modal').classList.add('open')"
-        style="background:none;border:none;color:rgba(255,255,255,0.35);font-size:11px;cursor:pointer;text-decoration:underline;font-family:'Mulish',sans-serif;">
+        style="background:none;border:none;color:rgba(255,255,255,0.35);font-size:11px;cursor:pointer;text-decoration:underline;">
         Политика конфиденциальности
       </button>
       <span class="footer-brand-name">Нейропедсовет</span>
