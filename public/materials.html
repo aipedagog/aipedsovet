@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Методические пособия — Нейропедсовет</title>
+<meta name="description" content="Бесплатные методические пособия для педагогов, логопедов, психологов и дефектологов от Нейропедсовета.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Методические пособия — Нейропедсовет">
+<meta property="og:description" content="Бесплатные методические пособия для педагогов, логопедов, психологов и дефектологов.">
+<meta property="og:image" content="https://aipedsovet-zosay.amvera.io/logo.jpeg">
+<meta property="og:url" content="https://aipedsovet-zosay.amvera.io/materials">
+<link rel="icon" href="/logo.jpeg" type="image/jpeg">
+<link rel="apple-touch-icon" href="/logo.jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #F8F5F0;
+  --cream-dark: #EDE8DF;
+  --green-50: #EEF2FB;
+  --green-100: #C5D0EE;
+  --green-200: #8AA0D8;
+  --green-400: #4A70BC;
+  --green-600: #2A4F96;
+  --green-800: #1A3272;
+  --green-900: #0D1D48;
+  --gold: #C4933A;
+  --gold-light: #F0D9A8;
+  --gold-pale: #FAF2E3;
+  --ink: #1C2235;
+  --ink-soft: #3D4E6B;
+  --ink-muted: #5B6B8A;
+  --ink-faint: #A0ADCC;
+  --rose: #C4625A;
+  --rose-pale: #FAEAE9;
+  --white: #FFFFFF;
+  --shadow-sm: 0 1px 4px rgba(13,29,72,0.07);
+  --shadow-md: 0 4px 16px rgba(13,29,72,0.09);
+  --shadow-lg: 0 8px 32px rgba(13,29,72,0.12);
+  --radius: 14px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Mulish', sans-serif;
+  background-color: #F4F3F0;
+  background-image: radial-gradient(circle, rgba(74,112,188,0.1) 1px, transparent 1px);
+  background-size: 24px 24px;
+  min-height: 100vh;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── SIDE DECORATIONS ─── */
+.page-sides {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  pointer-events: none; z-index: 0; overflow: hidden;
+}
+.side-left {
+  position: absolute;
+  left: max(0px, calc(50vw - 620px));
+  top: 100px; width: 160px; opacity: 1; transform: translateX(-30px);
+}
+.side-right {
+  position: absolute;
+  right: max(0px, calc(50vw - 620px));
+  top: 60px; width: 175px; opacity: 1; transform: translateX(30px);
+}
+@media (max-width: 1300px) { .page-sides { display: none; } }
+
+/* ─── TOP HEADER ─── */
+.top-header {
+  background: var(--green-900);
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+}
+.top-header-inner {
+  max-width: 1100px; margin: 0 auto;
+  padding: 11px 16px; display: flex; align-items: center; gap: 12px;
+}
+.header-brand { flex: 1; min-width: 0; }
+.header-brand-link { text-decoration: none; display: inline-block; }
+.header-brand-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 15px; font-weight: 700; color: #fff;
+  line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.header-brand-sub { font-size: 10px; color: rgba(255,255,255,0.4); font-weight: 500; margin-top: 1px; }
+.header-channels { display: flex; gap: 7px; flex-shrink: 0; }
+.hch-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 7px 12px; border-radius: 8px;
+  font-family: 'Mulish', sans-serif; font-size: 11px; font-weight: 700;
+  text-decoration: none; transition: all 0.15s; border: 1px solid transparent;
+  white-space: nowrap; cursor: pointer; background: none;
+}
+.hch-home { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.15); color: rgba(255,255,255,0.6); }
+.hch-home:hover { background: rgba(255,255,255,0.15); border-color: rgba(255,255,255,0.3); color: #fff; }
+.hch-tg { background: rgba(41,182,246,0.15); border-color: rgba(41,182,246,0.3); color: #7DD8F8; }
+.hch-tg:hover { background: rgba(41,182,246,0.28); border-color: rgba(41,182,246,0.55); color: #b3ecff; }
+.hch-max { background: rgba(114,105,232,0.15); border-color: rgba(114,105,232,0.3); color: #A89EEE; }
+.hch-max:hover { background: rgba(114,105,232,0.28); border-color: rgba(114,105,232,0.55); color: #C8C3F5; }
+.hch-donate { background: rgba(196,147,58,0.15); border-color: rgba(196,147,58,0.35); color: #FFCF6E; }
+.hch-donate:hover { background: rgba(196,147,58,0.28); border-color: rgba(196,147,58,0.6); color: #FFE099; }
+.hch-pro { background: rgba(91,79,207,0.15); border-color: rgba(91,79,207,0.35); color: #B8B0F0; }
+.hch-pro:hover { background: rgba(91,79,207,0.28); border-color: rgba(91,79,207,0.6); color: #D0CCFF; }
+
+/* ─── DONATE MODAL ─── */
+.modal-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(13,29,72,0.55); z-index: 1000;
+  align-items: center; justify-content: center; padding: 20px;
+}
+.modal-overlay.open { display: flex; }
+.donate-modal {
+  background: linear-gradient(135deg, #FFFAF2 0%, #FFF5E6 100%);
+  border-radius: 18px; padding: 30px 28px 26px;
+  max-width: 420px; width: 100%;
+  box-shadow: 0 12px 48px rgba(13,29,72,0.22);
+  text-align: left; position: relative;
+  animation: modal-in 0.22s ease;
+}
+@keyframes modal-in {
+  from { opacity: 0; transform: scale(0.94) translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+.modal-close {
+  position: absolute; top: 12px; right: 14px;
+  background: none; border: none; font-size: 18px;
+  color: var(--ink-muted); cursor: pointer; line-height: 1; padding: 4px;
+}
+.modal-close:hover { color: var(--ink); }
+.donate-heart { font-size: 32px; margin-bottom: 10px; }
+.donate-heading { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--ink); margin-bottom: 10px; }
+.donate-text { font-size: 13px; color: var(--ink-soft); line-height: 1.7; margin-bottom: 18px; }
+.donate-amounts { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.donate-amount-btn {
+  padding: 7px 14px; border-radius: 8px; border: 1.5px solid var(--cream-dark);
+  background: var(--cream); font-family: 'Mulish', sans-serif; font-size: 13px; font-weight: 700;
+  color: var(--ink-soft); cursor: pointer; transition: all 0.13s;
+}
+.donate-amount-btn:hover { border-color: var(--gold); color: var(--gold); }
+.donate-amount-btn.active { border-color: var(--gold); background: var(--gold-pale); color: var(--gold); }
+.donate-input-row { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
+.donate-input {
+  padding: 9px 13px; border: 1.5px solid var(--cream-dark); border-radius: 9px;
+  font-family: 'Mulish', sans-serif; font-size: 14px; color: var(--ink);
+  background: var(--white); outline: none; transition: border-color 0.13s; width: 110px;
+}
+.donate-input:focus { border-color: var(--gold); }
+.btn-donate-submit {
+  flex: 1; padding: 10px 16px; border-radius: 10px; border: none;
+  background: linear-gradient(135deg, var(--gold) 0%, #E5A83E 100%);
+  color: #fff; font-family: 'Mulish', sans-serif; font-size: 13px; font-weight: 700;
+  cursor: pointer; transition: opacity 0.13s;
+}
+.btn-donate-submit:hover { opacity: 0.88; }
+.donate-status { font-size: 12px; text-align: center; min-height: 18px; margin-top: 6px; color: var(--ink-muted); }
+
+/* ─── PDF MODAL ─── */
+.pdf-modal-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(5,10,25,0.82); z-index: 1001;
+  align-items: center; justify-content: center;
+  padding: 16px;
+}
+.pdf-modal-overlay.open { display: flex; }
+.pdf-modal {
+  background: #1a1f35;
+  border-radius: 16px;
+  width: 100%; max-width: 900px;
+  height: 90vh;
+  display: flex; flex-direction: column;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.6);
+  overflow: hidden;
+  animation: modal-in 0.22s ease;
+}
+.pdf-modal-header {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 18px;
+  background: var(--green-900);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  flex-shrink: 0;
+}
+.pdf-modal-title {
+  flex: 1; min-width: 0;
+  font-family: 'Playfair Display', serif;
+  font-size: 15px; font-weight: 700; color: #fff;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.pdf-modal-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.btn-pdf-download {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 14px; border-radius: 8px;
+  background: rgba(196,147,58,0.2); border: 1px solid rgba(196,147,58,0.4);
+  color: #FFCF6E; font-family: 'Mulish', sans-serif; font-size: 12px; font-weight: 700;
+  text-decoration: none; transition: all 0.13s;
+}
+.btn-pdf-download:hover { background: rgba(196,147,58,0.35); border-color: rgba(196,147,58,0.7); color: #FFE099; }
+.pdf-modal-close {
+  width: 32px; height: 32px; border-radius: 8px;
+  background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.6); font-size: 16px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.13s;
+}
+.pdf-modal-close:hover { background: rgba(255,255,255,0.16); color: #fff; }
+.pdf-modal-body {
+  flex: 1; overflow: hidden; position: relative; background: #2a2f45;
+}
+.pdf-modal-body iframe {
+  width: 100%; height: 100%; border: none; display: block;
+}
+.pdf-mobile-fallback {
+  display: none; flex-direction: column; align-items: center; justify-content: center;
+  height: 100%; gap: 16px; padding: 32px; text-align: center;
+}
+.pdf-mobile-fallback .icon { font-size: 52px; }
+.pdf-mobile-fallback p { color: rgba(255,255,255,0.6); font-size: 14px; line-height: 1.6; }
+.btn-open-pdf {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 24px; border-radius: 10px;
+  background: linear-gradient(135deg, var(--green-600) 0%, var(--green-400) 100%);
+  color: #fff; font-family: 'Mulish', sans-serif; font-size: 14px; font-weight: 700;
+  text-decoration: none; transition: opacity 0.13s;
+}
+.btn-open-pdf:hover { opacity: 0.85; }
+
+/* ─── HERO ─── */
+.hero {
+  background: #fff; position: relative; overflow: hidden;
+  border-bottom: 1px solid rgba(28,34,53,0.08);
+  box-shadow: 0 2px 12px rgba(13,29,72,0.05);
+}
+.hero::before {
+  content: ''; position: absolute; top: -120px; right: -120px;
+  width: 520px; height: 520px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(74,112,188,0.06) 0%, transparent 65%);
+  pointer-events: none;
+}
+.hero-inner {
+  max-width: 1100px; margin: 0 auto; padding: 36px 18px 32px; position: relative; z-index: 1;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 12px; border-radius: 20px;
+  background: var(--green-50); border: 1px solid var(--green-100);
+  font-size: 11px; font-weight: 700; color: var(--green-600);
+  letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 16px;
+}
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(26px, 5vw, 38px); font-weight: 700;
+  color: var(--green-900); line-height: 1.2; margin-bottom: 12px;
+}
+.hero-sub {
+  font-size: 15px; color: var(--ink-soft); line-height: 1.65; max-width: 600px;
+}
+
+/* ─── MAIN ─── */
+.main {
+  max-width: 1100px; margin: 0 auto;
+  padding: 32px 18px 48px; position: relative; z-index: 1;
+}
+
+/* ─── FILTER BAR ─── */
+.filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px; }
+.filter-btn {
+  padding: 7px 16px; border-radius: 20px;
+  border: 1.5px solid var(--cream-dark); background: var(--white);
+  font-family: 'Mulish', sans-serif; font-size: 12px; font-weight: 700;
+  color: var(--ink-muted); cursor: pointer; transition: all 0.13s;
+}
+.filter-btn:hover { border-color: var(--green-200); color: var(--green-600); }
+.filter-btn.active { border-color: var(--green-400); background: var(--green-50); color: var(--green-600); }
+
+/* ─── MATERIALS GRID ─── */
+.materials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+/* ─── MATERIAL CARD ─── */
+.material-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  border: 1px solid rgba(28,34,53,0.07);
+  box-shadow: var(--shadow-sm);
+  display: flex; flex-direction: column;
+  overflow: hidden;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.material-card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-3px);
+}
+
+/* Cover area */
+.material-cover {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--green-50);
+  flex-shrink: 0;
+}
+.material-cover img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+}
+.material-card:hover .material-cover img { transform: scale(1.03); }
+
+/* Placeholder when no cover image */
+.cover-placeholder {
+  position: absolute; inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  background: linear-gradient(160deg, var(--green-50) 0%, #dde6f7 100%);
+}
+.material-cover.no-img img { display: none; }
+.material-cover.no-img .cover-placeholder { display: flex; }
+.cover-placeholder-icon { font-size: 52px; line-height: 1; }
+.cover-placeholder-type {
+  padding: 3px 10px; border-radius: 5px;
+  font-size: 10px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
+}
+.cover-ph-pdf { background: #FEE9E8; color: #C0392B; }
+.cover-ph-doc { background: #E8F0FE; color: #2A4F96; }
+.cover-placeholder-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 14px; font-weight: 700; color: var(--green-800);
+  text-align: center; line-height: 1.35;
+}
+
+/* Hover overlay on cover */
+.cover-hover {
+  position: absolute; inset: 0;
+  background: rgba(13,29,72,0.52);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 8px;
+  opacity: 0; transition: opacity 0.2s;
+}
+.material-card:hover .cover-hover { opacity: 1; }
+.cover-hover-btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 10px 20px; border-radius: 10px;
+  background: rgba(255,255,255,0.95);
+  color: var(--green-800); font-family: 'Mulish', sans-serif;
+  font-size: 13px; font-weight: 700;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  pointer-events: none;
+}
+
+/* Card info */
+.material-info {
+  padding: 14px 16px 10px;
+  display: flex; flex-direction: column; gap: 6px;
+  flex: 1;
+}
+.material-meta { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.material-badge {
+  display: inline-flex; align-items: center;
+  padding: 2px 7px; border-radius: 4px;
+  font-size: 10px; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase;
+}
+.badge-pdf { background: #FEE9E8; color: #C0392B; }
+.badge-doc { background: #E8F0FE; color: #2A4F96; }
+.badge-ppt { background: #FFF3E0; color: #E65100; }
+.material-category { font-size: 10px; font-weight: 600; color: var(--ink-faint); }
+.material-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 14px; font-weight: 700; color: var(--ink); line-height: 1.35;
+}
+.material-desc { font-size: 12px; color: var(--ink-muted); line-height: 1.55; }
+
+/* Card bottom */
+.material-card-bottom {
+  padding: 10px 16px 14px;
+  border-top: 1px solid rgba(28,34,53,0.06);
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.material-size { font-size: 11px; color: var(--ink-faint); font-weight: 600; }
+.btn-download {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 7px 14px; border-radius: 8px;
+  background: linear-gradient(135deg, var(--green-600) 0%, var(--green-400) 100%);
+  color: #fff; font-family: 'Mulish', sans-serif; font-size: 11px; font-weight: 700;
+  text-decoration: none; transition: opacity 0.13s; border: none; cursor: pointer;
+}
+.btn-download:hover { opacity: 0.85; }
+
+/* ─── EMPTY STATE ─── */
+.empty-state {
+  grid-column: 1 / -1; text-align: center;
+  padding: 64px 24px;
+  background: var(--white); border-radius: var(--radius);
+  border: 1.5px dashed var(--cream-dark);
+}
+.empty-state-icon { font-size: 52px; margin-bottom: 16px; line-height: 1; }
+.empty-state-title { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+.empty-state-text { font-size: 13px; color: var(--ink-muted); line-height: 1.7; max-width: 380px; margin: 0 auto; }
+
+/* ─── FOOTER ─── */
+.site-footer { background: var(--green-900); margin-top: 48px; position: relative; z-index: 1; }
+.footer-inner { max-width: 1100px; margin: 0 auto; }
+.footer-author { display: flex; align-items: center; gap: 16px; padding: 24px 18px 20px; border-bottom: 1px solid rgba(255,255,255,0.07); }
+.footer-photo { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; object-position: center top; border: 2.5px solid var(--green-400); flex-shrink: 0; }
+.footer-author-info { flex: 1; }
+.footer-author-name { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 700; color: #fff; }
+.footer-author-role { font-size: 11px; color: var(--green-200); margin-top: 3px; font-weight: 500; line-height: 1.5; }
+.footer-personal-link {
+  display: inline-flex; align-items: center; gap: 5px; margin-top: 8px;
+  padding: 5px 11px; border-radius: 7px; border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.06); font-size: 11px; font-weight: 600;
+  color: rgba(255,255,255,0.6); text-decoration: none; transition: all 0.13s;
+}
+.footer-personal-link:hover { background: rgba(41,182,246,0.15); border-color: rgba(41,182,246,0.35); color: #7DD8F8; }
+.footer-channels-section { padding: 20px 18px; border-bottom: 1px solid rgba(255,255,255,0.07); }
+.footer-channels-title { font-size: 11px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 12px; }
+.footer-channels-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.footer-ch-btn { display: flex; align-items: center; gap: 9px; padding: 12px 18px; border-radius: 11px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); text-decoration: none; transition: all 0.15s; flex: 1; min-width: 180px; }
+.footer-ch-btn:hover { border-color: rgba(255,255,255,0.22); background: rgba(255,255,255,0.1); }
+.footer-ch-icon { width: 36px; height: 36px; border-radius: 9px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.footer-ch-tg .footer-ch-icon { background: rgba(41,182,246,0.18); }
+.footer-ch-max .footer-ch-icon { background: rgba(114,105,232,0.18); }
+.footer-ch-label { font-size: 13px; font-weight: 700; color: #fff; line-height: 1.2; }
+.footer-ch-sub { font-size: 10px; color: rgba(255,255,255,0.4); margin-top: 1px; }
+.footer-bottom { padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.footer-copy { font-size: 11px; color: rgba(255,255,255,0.25); }
+.footer-brand-name { font-family: 'Playfair Display', serif; font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.35); }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 700px) {
+  .materials-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .hch-btn { padding: 6px 9px; font-size: 10px; }
+  .hch-btn .lbl { display: none; }
+  .pdf-modal { height: 95vh; border-radius: 12px; }
+}
+@media (max-width: 420px) {
+  .materials-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+}
+
+/* On touch devices, always show hover overlay */
+@media (hover: none) {
+  .cover-hover {
+    opacity: 1;
+    background: linear-gradient(to top, rgba(13,29,72,0.6) 0%, transparent 60%);
+    flex-direction: row; justify-content: flex-end; align-items: flex-end; padding: 10px;
+  }
+  .cover-hover-btn { padding: 7px 13px; font-size: 11px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ─── SIDE DECORATIONS ─── -->
+<div class="page-sides" aria-hidden="true">
+  <div class="side-left">
+    <svg width="160" height="520" viewBox="0 0 160 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="140" cy="110" r="95" stroke="rgba(74,112,188,0.13)" stroke-width="1.5" stroke-dasharray="6 5"/>
+      <circle cx="25" cy="270" r="48" stroke="rgba(74,112,188,0.1)" stroke-width="1.5"/>
+      <circle cx="115" cy="400" r="22" stroke="rgba(196,147,58,0.16)" stroke-width="1.5" stroke-dasharray="4 5"/>
+      <circle cx="18" cy="48" r="4.5" fill="rgba(74,112,188,0.22)"/>
+      <circle cx="70" cy="180" r="3" fill="rgba(74,112,188,0.16)"/>
+      <circle cx="140" cy="320" r="5" fill="rgba(74,112,188,0.12)"/>
+      <circle cx="48" cy="450" r="3.5" fill="rgba(196,147,58,0.2)"/>
+      <circle cx="90" cy="490" r="2.5" fill="rgba(74,112,188,0.1)"/>
+      <line x1="0" y1="200" x2="110" y2="248" stroke="rgba(74,112,188,0.07)" stroke-width="1.5" stroke-dasharray="4 7"/>
+    </svg>
+  </div>
+  <div class="side-right">
+    <svg width="175" height="520" viewBox="0 0 175 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="30" cy="130" r="105" stroke="rgba(74,112,188,0.11)" stroke-width="1.5" stroke-dasharray="5 7"/>
+      <circle cx="155" cy="310" r="58" stroke="rgba(74,112,188,0.09)" stroke-width="1.5"/>
+      <circle cx="25" cy="440" r="26" stroke="rgba(196,147,58,0.13)" stroke-width="1.5" stroke-dasharray="3 5"/>
+      <circle cx="162" cy="55" r="4.5" fill="rgba(74,112,188,0.2)"/>
+      <circle cx="85" cy="215" r="3" fill="rgba(74,112,188,0.15)"/>
+      <circle cx="135" cy="475" r="3.5" fill="rgba(196,147,58,0.18)"/>
+      <line x1="175" y1="170" x2="55" y2="230" stroke="rgba(74,112,188,0.07)" stroke-width="1.5" stroke-dasharray="4 7"/>
+    </svg>
+  </div>
+</div>
+
+<!-- ─── TOP HEADER ─── -->
+<header class="top-header">
+  <div class="top-header-inner">
+    <div class="header-brand">
+      <a href="/" class="header-brand-link">
+        <div class="header-brand-name">Нейропедсовет</div>
+        <div class="header-brand-sub">ИИ-помощник педагога</div>
+      </a>
+    </div>
+    <div class="header-channels">
+      <a href="/" class="hch-btn hch-home">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+        <span class="lbl">Главная</span>
+      </a>
+      <a href="/pro" class="hch-btn hch-pro">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <span class="lbl">PRO-промпты</span>
+      </a>
+      <a href="https://t.me/alpedsovet" target="_blank" rel="noopener" class="hch-btn hch-tg">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-2.04 9.617c-.15.672-.54.837-1.096.52l-3.03-2.233-1.462 1.408c-.162.162-.297.297-.606.297l.213-3.075 5.607-5.065c.243-.216-.053-.336-.377-.12L6.64 14.69l-2.97-.924c-.645-.204-.66-.645.135-.956l11.598-4.473c.537-.195 1.007.12.16.91z"/></svg>
+        <span class="lbl">Telegram</span>
+      </a>
+      <a href="https://max.ru/id666200466073_biz" target="_blank" rel="noopener" class="hch-btn hch-max">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.5 14.5h-2v-5l-2.5 3-2.5-3v5h-2V8h2l2.5 3.5L14.5 8h2v8.5z"/></svg>
+        <span class="lbl">MAX</span>
+      </a>
+      <button class="hch-btn hch-donate" onclick="openDonateModal()">❤️ <span class="lbl">Поддержать</span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ─── DONATE MODAL ─── -->
+<div class="modal-overlay" id="donate-modal-overlay" onclick="closeDonateModalOutside(event)">
+  <div class="donate-modal">
+    <button class="modal-close" onclick="closeDonateModal()">✕</button>
+    <div class="donate-heart">❤️</div>
+    <div class="donate-heading">Поддержите проект</div>
+    <div class="donate-text">
+      Этот сервис бесплатный — и таким останется.<br>
+      Если хотите поддержать меня, чтобы я могла развиваться и делать новые проекты — буду очень рада любому донату ❤️
+    </div>
+    <div class="donate-amounts">
+      <button class="donate-amount-btn active" onclick="setDonateAmount(100, this)">100 ₽</button>
+      <button class="donate-amount-btn" onclick="setDonateAmount(200, this)">200 ₽</button>
+      <button class="donate-amount-btn" onclick="setDonateAmount(500, this)">500 ₽</button>
+      <button class="donate-amount-btn" onclick="setDonateAmount(1000, this)">1 000 ₽</button>
+    </div>
+    <div class="donate-input-row">
+      <input type="number" id="donate-amount" class="donate-input" value="100" min="100" step="1">
+      <button class="btn-donate-submit" id="donate-btn" onclick="donate()">❤️ Поддержать автора</button>
+    </div>
+    <div style="width:100%;margin-top:9px;">
+      <input type="email" id="donate-email" class="donate-input" placeholder="your@email.ru" style="width:100%;text-align:left;">
+      <div style="font-size:11px;color:var(--ink-muted);margin-top:5px;">E-mail нужен для чека — мы не шлём письма</div>
+    </div>
+    <div class="donate-status" id="donate-status"></div>
+  </div>
+</div>
+
+<!-- ─── PDF VIEWER MODAL ─── -->
+<div class="modal-overlay pdf-modal-overlay" id="pdf-modal" onclick="closePdfOutside(event)">
+  <div class="pdf-modal">
+    <div class="pdf-modal-header">
+      <span class="pdf-modal-title" id="pdf-modal-title">Пособие</span>
+      <div class="pdf-modal-actions">
+        <a href="#" id="pdf-download-link" download class="btn-pdf-download">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+          Скачать
+        </a>
+        <button class="pdf-modal-close" onclick="closePdfModal()">✕</button>
+      </div>
+    </div>
+    <div class="pdf-modal-body">
+      <iframe id="pdf-iframe" src="" title="Просмотр PDF"></iframe>
+      <!-- Фолбэк для мобильных (iOS не показывает PDF в iframe) -->
+      <div class="pdf-mobile-fallback" id="pdf-mobile-fallback">
+        <div class="icon">📄</div>
+        <p>Встроенный просмотр PDF недоступен в вашем браузере.<br>Откройте файл напрямую или скачайте его.</p>
+        <a href="#" id="pdf-open-link" target="_blank" rel="noopener" class="btn-open-pdf">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M14 3v2H7v14h10v-7h2v8a1 1 0 01-1 1H6a1 1 0 01-1-1V4a1 1 0 011-1h8zm6 0v6h-2V6.413l-7.293 7.294-1.414-1.414L16.585 5H14V3h6z"/></svg>
+          Открыть PDF
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── HERO ─── -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      Для педагогов
+    </div>
+    <h1 class="hero-title">Методические пособия</h1>
+    <p class="hero-sub">Бесплатные материалы для классных руководителей, логопедов, психологов и дефектологов. Нажмите на обложку, чтобы пролистать, или скачайте PDF.</p>
+  </div>
+</section>
+
+<!-- ─── MAIN ─── -->
+<main class="main">
+
+  <div class="filter-bar" id="filter-bar">
+    <button class="filter-btn active" onclick="filterCards('all', this)">Все материалы</button>
+    <button class="filter-btn" onclick="filterCards('harakter', this)">Характеристики</button>
+    <button class="filter-btn" onclick="filterCards('logoped', this)">Логопедия</button>
+    <button class="filter-btn" onclick="filterCards('psych', this)">Психология</button>
+    <button class="filter-btn" onclick="filterCards('defect', this)">Дефектология</button>
+  </div>
+
+  <div class="materials-grid" id="materials-grid">
+
+    <!--
+    ═══════════════════════════════════════════════════════
+    КАК ДОБАВИТЬ НОВОЕ ПОСОБИЕ:
+
+    1. Загрузите PDF в папку public/materials/
+       Например: public/materials/harakter-nachalnaya.pdf
+
+    2. Загрузите обложку (JPG/PNG, пропорции ~3:4) в public/materials/
+       Например: public/materials/harakter-nachalnaya-cover.jpg
+       Если обложки нет — карточка покажет автоматический заглушку.
+
+    3. Скопируйте блок ниже, раскомментируйте и заполните:
+
+    data-category — harakter | logoped | psych | defect
+
+    <div class="material-card" data-category="harakter">
+      <div class="material-cover" onclick="openPdf('/materials/ИМЯ.pdf', 'НАЗВАНИЕ')">
+        <img src="/materials/ИМЯ-cover.jpg" alt="НАЗВАНИЕ"
+             onerror="this.parentElement.classList.add('no-img')">
+        <div class="cover-placeholder">
+          <span class="cover-placeholder-icon">📄</span>
+          <span class="cover-placeholder-type cover-ph-pdf">PDF</span>
+          <span class="cover-placeholder-title">НАЗВАНИЕ</span>
+        </div>
+        <div class="cover-hover">
+          <div class="cover-hover-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+            Открыть просмотр
+          </div>
+        </div>
+      </div>
+      <div class="material-info">
+        <div class="material-meta">
+          <span class="material-badge badge-pdf">PDF</span>
+          <span class="material-category">Характеристики</span>
+        </div>
+        <div class="material-title">НАЗВАНИЕ</div>
+        <div class="material-desc">ОПИСАНИЕ</div>
+      </div>
+      <div class="material-card-bottom">
+        <span class="material-size">X МБ</span>
+        <a href="/materials/ИМЯ.pdf" download class="btn-download">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+          Скачать
+        </a>
+      </div>
+    </div>
+    ═══════════════════════════════════════════════════════
+    -->
+
+    <!-- 1 -->
+    <div class="material-card" data-category="defect">
+      <div class="material-cover" onclick="openPdf('/materials/sensornaya-integraciya.pdf', 'Сенсорная интеграция')">
+        <img src="/materials/sensornaya-integraciya-cover.jpg" alt="Сенсорная интеграция"
+             onerror="this.parentElement.classList.add('no-img')">
+        <div class="cover-placeholder">
+          <span class="cover-placeholder-icon">🤲</span>
+          <span class="cover-placeholder-type cover-ph-pdf">PDF</span>
+          <span class="cover-placeholder-title">Сенсорная интеграция</span>
+        </div>
+        <div class="cover-hover">
+          <div class="cover-hover-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+            Открыть просмотр
+          </div>
+        </div>
+      </div>
+      <div class="material-info">
+        <div class="material-meta">
+          <span class="material-badge badge-pdf">PDF</span>
+          <span class="material-category">Дефектология</span>
+        </div>
+        <div class="material-title">Сенсорная интеграция</div>
+        <div class="material-desc">Коптелова И.Е., Быковская А.А. Теория и практика сенсорной интеграции для специалистов и родителей детей с ОВЗ.</div>
+      </div>
+      <div class="material-card-bottom">
+        <span class="material-size">970 КБ</span>
+        <a href="/materials/sensornaya-integraciya.pdf" download class="btn-download">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+          Скачать
+        </a>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="material-card" data-category="psych">
+      <div class="material-cover" onclick="openPdf('/materials/ava-terapiya.pdf', 'Основы АВА-терапии для родителей')">
+        <img src="/materials/ava-terapiya-cover.jpg" alt="Основы АВА-терапии для родителей"
+             onerror="this.parentElement.classList.add('no-img')">
+        <div class="cover-placeholder">
+          <span class="cover-placeholder-icon">🧠</span>
+          <span class="cover-placeholder-type cover-ph-pdf">PDF</span>
+          <span class="cover-placeholder-title">Основы АВА-терапии для родителей</span>
+        </div>
+        <div class="cover-hover">
+          <div class="cover-hover-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+            Открыть просмотр
+          </div>
+        </div>
+      </div>
+      <div class="material-info">
+        <div class="material-meta">
+          <span class="material-badge badge-pdf">PDF</span>
+          <span class="material-category">Психология</span>
+        </div>
+        <div class="material-title">Основы АВА-терапии для родителей</div>
+        <div class="material-desc">Быковская А.А. Доступное руководство по прикладному анализу поведения — для родителей, которые хотят помочь своему ребёнку.</div>
+      </div>
+      <div class="material-card-bottom">
+        <span class="material-size">2.4 МБ</span>
+        <a href="/materials/ava-terapiya.pdf" download class="btn-download">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+          Скачать
+        </a>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="material-card" data-category="defect">
+      <div class="material-cover" onclick="openPdf('/materials/inklyuziya.pdf', 'Организация инклюзивного образования')">
+        <img src="/materials/inklyuziya-cover.jpg" alt="Организация инклюзивного образования"
+             onerror="this.parentElement.classList.add('no-img')">
+        <div class="cover-placeholder">
+          <span class="cover-placeholder-icon">🏫</span>
+          <span class="cover-placeholder-type cover-ph-pdf">PDF</span>
+          <span class="cover-placeholder-title">Организация инклюзивного образования</span>
+        </div>
+        <div class="cover-hover">
+          <div class="cover-hover-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+            Открыть просмотр
+          </div>
+        </div>
+      </div>
+      <div class="material-info">
+        <div class="material-meta">
+          <span class="material-badge badge-pdf">PDF</span>
+          <span class="material-category">Дефектология</span>
+        </div>
+        <div class="material-title">Организация инклюзивного образования</div>
+        <div class="material-desc">Быковская А.А. Практические рекомендации по созданию инклюзивной среды в образовательном учреждении.</div>
+      </div>
+      <div class="material-card-bottom">
+        <span class="material-size">3.9 МБ</span>
+        <a href="/materials/inklyuziya.pdf" download class="btn-download">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+          Скачать
+        </a>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="material-card" data-category="defect">
+      <div class="material-cover" onclick="openPdf('/materials/kim.pdf', 'Контрольно-измерительные материалы')">
+        <img src="/materials/kim-cover.jpg" alt="Контрольно-измерительные материалы"
+             onerror="this.parentElement.classList.add('no-img')">
+        <div class="cover-placeholder">
+          <span class="cover-placeholder-icon">📝</span>
+          <span class="cover-placeholder-type cover-ph-pdf">PDF</span>
+          <span class="cover-placeholder-title">Контрольно-измерительные материалы</span>
+        </div>
+        <div class="cover-hover">
+          <div class="cover-hover-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+            Открыть просмотр
+          </div>
+        </div>
+      </div>
+      <div class="material-info">
+        <div class="material-meta">
+          <span class="material-badge badge-pdf">PDF</span>
+          <span class="material-category">Дефектология</span>
+        </div>
+        <div class="material-title">Контрольно-измерительные материалы</div>
+        <div class="material-desc">Быковская А.А. Диагностические материалы для оценки развития детей с особыми образовательными потребностями.</div>
+      </div>
+      <div class="material-card-bottom">
+        <span class="material-size">2.3 МБ</span>
+        <a href="/materials/kim.pdf" download class="btn-download">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+          Скачать
+        </a>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="material-card" data-category="defect">
+      <div class="material-cover" onclick="openPdf('/materials/osnovy-obucheniya.pdf', 'Основы обучения и адаптации')">
+        <img src="/materials/osnovy-obucheniya-cover.jpg" alt="Основы обучения и адаптации"
+             onerror="this.parentElement.classList.add('no-img')">
+        <div class="cover-placeholder">
+          <span class="cover-placeholder-icon">📚</span>
+          <span class="cover-placeholder-type cover-ph-pdf">PDF</span>
+          <span class="cover-placeholder-title">Основы обучения и адаптации</span>
+        </div>
+        <div class="cover-hover">
+          <div class="cover-hover-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+            Открыть просмотр
+          </div>
+        </div>
+      </div>
+      <div class="material-info">
+        <div class="material-meta">
+          <span class="material-badge badge-pdf">PDF</span>
+          <span class="material-category">Дефектология</span>
+        </div>
+        <div class="material-title">Основы обучения и адаптации</div>
+        <div class="material-desc">Методические материалы по обучению и социальной адаптации детей с особыми образовательными потребностями.</div>
+      </div>
+      <div class="material-card-bottom">
+        <span class="material-size">12 МБ</span>
+        <a href="/materials/osnovy-obucheniya.pdf" download class="btn-download">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+          Скачать
+        </a>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<!-- ─── FOOTER ─── -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-author">
+      <img class="footer-photo" src="/author.jpg" alt="Быковская Алёна">
+      <div class="footer-author-info">
+        <div class="footer-author-name">Быковская Алёна</div>
+        <div class="footer-author-role">Маркетолог · Педагог · Тьютор по работе с детьми ОВЗ</div>
+        <a href="https://t.me/Zosay" target="_blank" rel="noopener" class="footer-personal-link">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-2.04 9.617c-.15.672-.54.837-1.096.52l-3.03-2.233-1.462 1.408c-.162.162-.297.297-.606.297l.213-3.075 5.607-5.065c.243-.216-.053-.336-.377-.12L6.64 14.69l-2.97-.924c-.645-.204-.66-.645.135-.956l11.598-4.473c.537-.195 1.007.12.16.91z"/></svg>
+          Написать лично
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-channels-section">
+      <div class="footer-channels-title">Подписывайтесь на каналы</div>
+      <div class="footer-channels-row">
+        <a href="https://t.me/alpedsovet" target="_blank" rel="noopener" class="footer-ch-btn footer-ch-tg">
+          <div class="footer-ch-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#29B6F6"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-2.04 9.617c-.15.672-.54.837-1.096.52l-3.03-2.233-1.462 1.408c-.162.162-.297.297-.606.297l.213-3.075 5.607-5.065c.243-.216-.053-.336-.377-.12L6.64 14.69l-2.97-.924c-.645-.204-.66-.645.135-.956l11.598-4.473c.537-.195 1.007.12.16.91z"/></svg>
+          </div>
+          <div>
+            <div class="footer-ch-label">Нейропедсовет в Telegram</div>
+            <div class="footer-ch-sub">@alpedsovet · педагогика и ИИ</div>
+          </div>
+        </a>
+        <a href="https://max.ru/id666200466073_biz" target="_blank" rel="noopener" class="footer-ch-btn footer-ch-max">
+          <div class="footer-ch-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#7269E8"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.5 14.5h-2v-5l-2.5 3-2.5-3v5h-2V8h2l2.5 3.5L14.5 8h2v8.5z"/></svg>
+          </div>
+          <div>
+            <div class="footer-ch-label">Нейропедсовет в MAX</div>
+            <div class="footer-ch-sub">max.ru · образование и технологии</div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2025 Нейропедсовет · Все права защищены</span>
+      <button onclick="document.getElementById('privacy-modal').classList.add('open')"
+        style="background:none;border:none;color:rgba(255,255,255,0.35);font-size:11px;cursor:pointer;text-decoration:underline;font-family:'Mulish',sans-serif;">
+        Политика конфиденциальности
+      </button>
+      <span class="footer-brand-name">Нейропедсовет</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ─── PRIVACY MODAL ─── -->
+<div class="modal-overlay" id="privacy-modal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="donate-modal" style="max-width:500px;max-height:80vh;overflow-y:auto;">
+    <button class="modal-close" onclick="document.getElementById('privacy-modal').classList.remove('open')">✕</button>
+    <div class="donate-heading" style="margin-bottom:14px;">Политика конфиденциальности</div>
+    <div style="font-size:13px;line-height:1.75;color:var(--ink-soft);">
+      <p><strong>Оператор:</strong> Быковская Алёна Андреевна, ИП (marketolog.alena@gmail.com)</p>
+      <p style="margin-top:10px;"><strong>Какие данные собираются:</strong> e-mail при добровольном донате (только для фискального чека).</p>
+      <p style="margin-top:10px;"><strong>Цель обработки:</strong> формирование фискального чека через ЮKassa согласно 54-ФЗ.</p>
+      <p style="margin-top:10px;"><strong>Хранение:</strong> e-mail не сохраняется на наших серверах и передаётся напрямую в ЮKassa.</p>
+      <p style="margin-top:10px;"><strong>Права субъекта:</strong> вы можете отозвать согласие, написав на marketolog.alena@gmail.com.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── PDF Modal ──
+function openPdf(pdfUrl, title) {
+  const modal = document.getElementById('pdf-modal');
+  const iframe = document.getElementById('pdf-iframe');
+  const fallback = document.getElementById('pdf-mobile-fallback');
+  const dlLink = document.getElementById('pdf-download-link');
+  const openLink = document.getElementById('pdf-open-link');
+
+  document.getElementById('pdf-modal-title').textContent = title;
+  dlLink.href = pdfUrl;
+  dlLink.download = pdfUrl.split('/').pop();
+  openLink.href = pdfUrl;
+
+  // On iOS/Android, iframe PDF doesn't work — show fallback
+  const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+  if (isMobile) {
+    iframe.style.display = 'none';
+    fallback.style.display = 'flex';
+  } else {
+    iframe.style.display = 'block';
+    fallback.style.display = 'none';
+    iframe.src = pdfUrl;
+  }
+
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closePdfModal() {
+  const modal = document.getElementById('pdf-modal');
+  modal.classList.remove('open');
+  document.body.style.overflow = '';
+  // Unload iframe to stop PDF rendering
+  setTimeout(() => { document.getElementById('pdf-iframe').src = ''; }, 200);
+}
+
+function closePdfOutside(e) {
+  if (e.target === document.getElementById('pdf-modal')) closePdfModal();
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    closePdfModal();
+    closeDonateModal();
+  }
+});
+
+// ── Filter ──
+function filterCards(category, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const cards = document.querySelectorAll('.material-card');
+  let visible = 0;
+  cards.forEach(card => {
+    const match = category === 'all' || card.dataset.category === category;
+    card.style.display = match ? '' : 'none';
+    if (match) visible++;
+  });
+  const empty = document.getElementById('empty-state');
+  if (empty) empty.style.display = visible === 0 ? '' : 'none';
+}
+
+// ── Donate ──
+function openDonateModal() {
+  document.getElementById('donate-modal-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeDonateModal() {
+  document.getElementById('donate-modal-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+  document.getElementById('donate-status').textContent = '';
+}
+function closeDonateModalOutside(e) {
+  if (e.target === document.getElementById('donate-modal-overlay')) closeDonateModal();
+}
+function setDonateAmount(val, btn) {
+  document.getElementById('donate-amount').value = val;
+  document.querySelectorAll('.donate-amount-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+async function donate() {
+  const amount = parseFloat(document.getElementById('donate-amount').value);
+  const email = document.getElementById('donate-email').value.trim();
+  const statusEl = document.getElementById('donate-status');
+  const btn = document.getElementById('donate-btn');
+  if (!amount || amount < 100) { statusEl.textContent = 'Минимальная сумма — 100 ₽'; return; }
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { statusEl.textContent = 'Введите корректный e-mail'; return; }
+  btn.disabled = true;
+  statusEl.textContent = 'Создаём платёж...';
+  try {
+    const r = await fetch('/api/donate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ amount, email })
+    });
+    const d = await r.json();
+    if (d.url) { window.location.href = d.url; }
+    else { statusEl.textContent = d.error || 'Ошибка. Попробуйте ещё раз.'; btn.disabled = false; }
+  } catch {
+    statusEl.textContent = 'Ошибка сети. Попробуйте ещё раз.';
+    btn.disabled = false;
+  }
+}
+</script>
+
+</body>
+</html>

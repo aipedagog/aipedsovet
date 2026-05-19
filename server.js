@@ -15,12 +15,14 @@ app.use(express.json({ limit: '20kb' }));
 // Security headers
 app.use((req, res, next) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
-  res.setHeader('X-Frame-Options', 'DENY');
+  // PDF files in /materials/ must load inside our same-origin iframe; everything else stays DENY
+  const isPdf = req.path.startsWith('/materials/') && req.path.endsWith('.pdf');
+  res.setHeader('X-Frame-Options', isPdf ? 'SAMEORIGIN' : 'DENY');
   res.setHeader('X-XSS-Protection', '1; mode=block');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
   res.setHeader(
     'Content-Security-Policy',
-    "default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'"
+    "default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-src 'self' https://drive.google.com"
   );
   next();
 });
@@ -40,6 +42,14 @@ app.use('/api', (req, res, next) => {
 });
 
 app.use(express.static(path.join(__dirname, 'public')));
+
+app.get('/materials', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'materials.html'));
+});
+
+app.get('/pro', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'pro.html'));
+});
 
 const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
 
