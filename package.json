@@ -6,7 +6,7 @@
     "start": "node server.js"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^0.51.0",
+    "@anthropic-ai/sdk": "^0.97.1",
     "express": "^4.19.2"
   }
 }
