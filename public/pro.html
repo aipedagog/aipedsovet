@@ -251,38 +251,13 @@ textarea{resize:vertical;min-height:90px;}
         <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-2.04 9.617c-.15.672-.54.837-1.096.52l-3.03-2.233-1.462 1.408c-.162.162-.297.297-.606.297l.213-3.075 5.607-5.065c.243-.216-.053-.336-.377-.12L6.64 14.69l-2.97-.924c-.645-.204-.66-.645.135-.956l11.598-4.473c.537-.195 1.007.12.16.91z"/></svg>
         <span class="lbl">Telegram</span>
       </a>
-      <button class="hdr-btn hdr-donate" onclick="openDonateModal()">❤️ <span class="lbl">Поддержать</span></button>
+      
     </div>
   </div>
 </header>
 
 <!-- ===== DONATE MODAL ===== -->
-<div class="pro-donate-overlay" id="pro-donate-overlay" onclick="if(event.target===this)closeDonateModal()">
-  <div class="pro-donate-modal">
-    <button class="pro-donate-close" onclick="closeDonateModal()">✕</button>
-    <div class="pro-donate-heart">❤️</div>
-    <div class="pro-donate-heading">Поддержите проект</div>
-    <div class="pro-donate-text">
-      Этот сервис бесплатный — и таким останется.<br>
-      Если хотите поддержать меня, чтобы я могла развиваться и делать новые проекты — буду очень рада любому донату ❤️
-    </div>
-    <div class="pro-donate-amounts">
-      <button class="pro-donate-amt active" onclick="setDonateAmt(100,this)">100 ₽</button>
-      <button class="pro-donate-amt" onclick="setDonateAmt(200,this)">200 ₽</button>
-      <button class="pro-donate-amt" onclick="setDonateAmt(500,this)">500 ₽</button>
-      <button class="pro-donate-amt" onclick="setDonateAmt(1000,this)">1 000 ₽</button>
-    </div>
-    <div class="pro-donate-input-row">
-      <input type="number" id="pro-donate-amount" class="pro-donate-inp" value="100" min="100">
-      <button class="pro-donate-submit" id="pro-donate-btn" onclick="submitDonate()">❤️ Поддержать</button>
-    </div>
-    <div style="width:100%;margin-top:9px;">
-      <input type="email" id="pro-donate-email" class="pro-donate-inp" placeholder="your@email.ru" style="width:100%;">
-      <div style="font-size:11px;color:#5B6B8A;margin-top:5px;">E-mail нужен для чека — мы не шлём письма</div>
-    </div>
-    <div class="pro-donate-status" id="pro-donate-status"></div>
-  </div>
-</div>
+
 
 <!-- ===== WELCOME ===== -->
 <div class="pro-welcome">

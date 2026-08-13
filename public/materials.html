@@ -515,38 +515,13 @@ body {
         <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.5 14.5h-2v-5l-2.5 3-2.5-3v5h-2V8h2l2.5 3.5L14.5 8h2v8.5z"/></svg>
         <span class="lbl">MAX</span>
       </a>
-      <button class="hch-btn hch-donate" onclick="openDonateModal()">❤️ <span class="lbl">Поддержать</span></button>
+      
     </div>
   </div>
 </header>
 
 <!-- ─── DONATE MODAL ─── -->
-<div class="modal-overlay" id="donate-modal-overlay" onclick="closeDonateModalOutside(event)">
-  <div class="donate-modal">
-    <button class="modal-close" onclick="closeDonateModal()">✕</button>
-    <div class="donate-heart">❤️</div>
-    <div class="donate-heading">Поддержите проект</div>
-    <div class="donate-text">
-      Этот сервис бесплатный — и таким останется.<br>
-      Если хотите поддержать меня, чтобы я могла развиваться и делать новые проекты — буду очень рада любому донату ❤️
-    </div>
-    <div class="donate-amounts">
-      <button class="donate-amount-btn active" onclick="setDonateAmount(100, this)">100 ₽</button>
-      <button class="donate-amount-btn" onclick="setDonateAmount(200, this)">200 ₽</button>
-      <button class="donate-amount-btn" onclick="setDonateAmount(500, this)">500 ₽</button>
-      <button class="donate-amount-btn" onclick="setDonateAmount(1000, this)">1 000 ₽</button>
-    </div>
-    <div class="donate-input-row">
-      <input type="number" id="donate-amount" class="donate-input" value="100" min="100" step="1">
-      <button class="btn-donate-submit" id="donate-btn" onclick="donate()">❤️ Поддержать автора</button>
-    </div>
-    <div style="width:100%;margin-top:9px;">
-      <input type="email" id="donate-email" class="donate-input" placeholder="your@email.ru" style="width:100%;text-align:left;">
-      <div style="font-size:11px;color:var(--ink-muted);margin-top:5px;">E-mail нужен для чека — мы не шлём письма</div>
-    </div>
-    <div class="donate-status" id="donate-status"></div>
-  </div>
-</div>
+
 
 <!-- ─── PDF VIEWER MODAL ─── -->
 <div class="modal-overlay pdf-modal-overlay" id="pdf-modal" onclick="closePdfOutside(event)">

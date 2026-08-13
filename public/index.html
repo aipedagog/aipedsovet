@@ -1223,44 +1223,13 @@ body {
         <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.5 14.5h-2v-5l-2.5 3-2.5-3v5h-2V8h2l2.5 3.5L14.5 8h2v8.5z"/></svg>
         MAX
       </a>
-      <button class="hch-btn hch-donate" onclick="openDonateModal()">❤️ Поддержать</button>
+      
     </div>
   </div>
 </header>
 
 <!-- ─── DONATE MODAL ─── -->
-<div class="donate-modal-overlay" id="donate-modal-overlay" onclick="closeDonateModalOutside(event)">
-  <div class="donate-modal">
-    <button class="donate-modal-close" onclick="closeDonateModal()">✕</button>
-    <div class="donate-heart">❤️</div>
-    <div class="donate-heading">Поддержите проект</div>
-    <div class="donate-text">
-      Этот сервис бесплатный — и таким останется.<br>
-      Я создала его для педагогов и оплачиваю API-токены из своего кармана.
-      Если хотите поддержать меня, чтобы я могла развиваться и делать новые проекты —
-      буду очень рада любому донату ❤️
-    </div>
-    <div class="donate-amounts">
-      <button class="donate-amount-btn active" onclick="setDonateAmount(100, this)">100 ₽</button>
-      <button class="donate-amount-btn" onclick="setDonateAmount(200, this)">200 ₽</button>
-      <button class="donate-amount-btn" onclick="setDonateAmount(500, this)">500 ₽</button>
-      <button class="donate-amount-btn" onclick="setDonateAmount(1000, this)">1 000 ₽</button>
-    </div>
-    <div class="donate-input-row">
-      <input type="number" id="donate-amount" class="donate-input" value="100" min="100" step="1">
-      <button class="btn-donate" id="donate-btn" onclick="donate()">❤️ Поддержать автора</button>
-    </div>
-    <div style="width:100%;margin-top:9px;">
-      <input type="email" id="donate-email" class="donate-input" placeholder="your@email.ru" style="width:100%;text-align:left;">
-      <div style="font-size:11px;color:var(--ink-muted);margin-top:5px;text-align:left;">
-        E-mail нужен для отправки фискального чека (требование 54-ФЗ). Нажимая «Поддержать автора», вы соглашаетесь с
-        <button onclick="closeDonateModal();document.getElementById('privacy-modal').classList.add('open')"
-          style="background:none;border:none;padding:0;color:var(--green-400);font-size:11px;cursor:pointer;text-decoration:underline;font-family:'Golos Text',sans-serif;">политикой конфиденциальности</button>.
-      </div>
-    </div>
-    <div class="donate-note">Оплата картой или СБП · Безопасно через ЮKassa</div>
-  </div>
-</div>
+
 
 <!-- ─── HERO ─── -->
 <section class="hero">
@@ -1386,7 +1355,7 @@ body {
         </div>
         <div class="result-head-btns">
           <button class="btn-copy" id="copy-btn" onclick="copyText()">Скопировать</button>
-          <button class="btn-donate-mini" onclick="scrollToDonate()">❤️ Поддержать</button>
+          
         </div>
       </div>
       <div class="result-tags" id="result-tags"></div>
@@ -1401,18 +1370,7 @@ body {
         <button class="btn-secondary" onclick="generate()">↻ Сгенерировать заново</button>
         <button class="btn-secondary" onclick="restart()">+ Новая характеристика</button>
       </div>
-      <div class="donate-block" id="donate-block">
-        <div class="donate-heart">❤️</div>
-        <div class="donate-heading">Поддержите проект</div>
-        <div class="donate-text">
-          Этот сервис бесплатный — и таким останется.<br>
-          Я создала его для педагогов и оплачиваю API-токены из своего кармана.
-          Если хотите поддержать меня, чтобы я могла развиваться и делать новые проекты —
-          буду очень рада любому донату ❤️
-        </div>
-        <button class="btn-donate" onclick="openDonateModal()">❤️ Поддержать автора</button>
-        <div class="donate-note" style="margin-top:10px">Оплата картой или СБП · Безопасно через ЮKassa</div>
-      </div>
+      
     </div>
 
     <div id="error-area" class="error-card" style="display:none">
